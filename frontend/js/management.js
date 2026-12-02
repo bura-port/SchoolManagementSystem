@@ -1,0 +1,237 @@
+// Colour theme for the management portal
+document.body.dataset.portal = 'management';
+['/css/theme.css', '/css/extras.css'].forEach(href => {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  document.head.append(link);
+});
+
+const MENU = [
+  ['📊', 'Dashboard', '/pages/management/dashboard.html'],
+  ['📚', 'Classes and subjects', '/pages/management/classes-subjects.html'],
+  ['🍎', 'Teachers', '/pages/management/teachers.html'],
+  ['🎓', 'Students', '/pages/management/students.html'],
+  ['📝', 'Assignments', '/pages/management/assignments.html'],
+  ['📅', 'Academic terms', '/pages/management/terms.html'],
+  ['✅', 'Marks approval', '/pages/management/marks-monitor.html'],
+  ['🏆', 'Rank', '/pages/management/rank.html'],
+  ['📨', 'Class requests', '/pages/management/promotions.html']
+];
+
+const nav = document.getElementById('nav');
+if (nav) {
+  MENU.forEach(([icon, label, href]) => {
+    const a = document.createElement('a');
+    a.href = href;
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'icon';
+    iconSpan.textContent = icon;
+    iconSpan.setAttribute('aria-hidden', 'true');
+    a.append(iconSpan, document.createTextNode(label));
+    if (location.pathname === href) a.className = 'active';
+    nav.append(a);
+  });
+}
+
+api('/api/auth/me').then(user => {
+  if (user.role !== 'management') { location.href = '/'; return; }
+  const who = document.getElementById('who');
+  if (who) who.textContent = user.loginId;
+});
+
+// ---------- Class order: by the number in the name, then A to Z ----------
+function classNumber(name) {
+  const m = /\d+/.exec(String(name));
+  return m ? parseInt(m[0], 10) : Infinity;
+}
+
+function sortClasses(list) {
+  return [...list].sort((a, b) => {
+    const x = classNumber(a.name);
+    const y = classNumber(b.name);
+    if (x !== y) return x < y ? -1 : 1;
+    return String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base' });
+  });
+}
+
+// ---------- Circular action menu ----------
+function closeMenus(except) {
+  document.querySelectorAll('.radial.open').forEach(r => {
+    if (r !== except) {
+      r.classList.remove('open');
+      r.firstElementChild.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+document.addEventListener('click', () => closeMenus());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+
+// items: [{ icon, label, className, onClick }]
+function actionMenu(items) {
+  const wrap = document.createElement('div');
+  wrap.className = 'radial';
+
+  const main = document.createElement('button');
+  main.type = 'button';
+  main.className = 'radial-main';
+  main.textContent = '+';
+  main.title = 'Actions';
+  main.setAttribute('aria-label', 'Actions');
+  main.setAttribute('aria-expanded', 'false');
+  main.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !wrap.classList.contains('open');
+    closeMenus(wrap);
+    wrap.classList.toggle('open', open);
+    main.setAttribute('aria-expanded', String(open));
+  });
+  wrap.append(main);
+
+  const radius = 84;
+  items.forEach((item, i) => {
+    const angle = items.length === 1 ? 180 : 140 + (80 * i) / (items.length - 1);
+    const rad = (angle * Math.PI) / 180;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'radial-item ' + item.className;
+    b.textContent = item.icon;
+    b.title = item.label;
+    b.setAttribute('aria-label', item.label);
+    b.dataset.label = item.label;
+    b.style.setProperty('--x', Math.round(radius * Math.cos(rad)) + 'px');
+    b.style.setProperty('--y', Math.round(-radius * Math.sin(rad)) + 'px');
+    b.style.setProperty('--i', i);
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMenus();
+      item.onClick();
+    });
+    wrap.append(b);
+  });
+  return wrap;
+}
+
+// Sets a teacher or student back to the default password.
+async function resetPassword(userId, name) {
+  if (!confirm('Reset the password of ' + name + ' to the default password? They must choose a new one at their next login.')) return;
+  try {
+    await api('/api/management/users/' + userId + '/password', { method: 'PATCH' });
+    alert('Done. ' + name + ' can log in with the default password and must change it.');
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+// ---------- "All students" button (top right) and full-screen list ----------
+(function allStudentsWindow() {
+  const right = document.querySelector('.topbar > span');
+  if (!right) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'all-btn';
+  btn.textContent = '👥 All students';
+  right.prepend(btn);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'all-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML =
+    '<button type="button" class="all-close" aria-label="Close">✕</button>' +
+    '<div class="all-body"><h1>All students</h1>' +
+    '<div class="all-search"><span aria-hidden="true">🔍</span>' +
+    '<input type="search" placeholder="Search by name or ID" aria-label="Search all students"></div>' +
+    '<p class="all-summary"></p><div class="all-content"></div></div>';
+  document.body.append(overlay);
+
+  const closeBtn = overlay.querySelector('.all-close');
+  const searchInput = overlay.querySelector('input');
+  const summary = overlay.querySelector('.all-summary');
+  const content = overlay.querySelector('.all-content');
+  let rows = [];
+
+  function make(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function render() {
+    const q = searchInput.value.trim().toLowerCase();
+    const list = rows.filter(r =>
+      !q || r.full_name.toLowerCase().includes(q) || r.login_id.toLowerCase().includes(q));
+    content.replaceChildren();
+    summary.textContent = list.length + ' student record(s) shown. Students are grouped by academic year and class.';
+
+    if (!list.length) {
+      content.textContent = 'No students found.';
+      return;
+    }
+
+    const years = new Map();
+    list.forEach(r => {
+      if (!years.has(r.year_name)) years.set(r.year_name, []);
+      years.get(r.year_name).push(r);
+    });
+
+    years.forEach((items, yearName) => {
+      const card = make('section', undefined, 'year-card');
+      const head = make('div', undefined, 'year-head');
+      head.append(make('h2', yearName), make('span', items.length + ' students', 'count-badge'));
+      card.append(head);
+
+      const byClass = new Map();
+      items.forEach(r => {
+        if (!byClass.has(r.class_name)) byClass.set(r.class_name, []);
+        byClass.get(r.class_name).push(r);
+      });
+
+      sortClasses([...byClass.keys()].map(name => ({ name }))).forEach(({ name }) => {
+        const students = byClass.get(name);
+        const block = make('div', undefined, 'class-block');
+        const line = make('div', undefined, 'class-line');
+        line.append(make('h3', name), make('span', students.length, 'count-badge'));
+        const pills = make('div', undefined, 'pill-list');
+        students.forEach(s => {
+          pills.append(make('span', s.full_name + ' (' + s.login_id + ')', 'pill' + (s.is_active ? '' : ' off')));
+        });
+        block.append(line, pills);
+        card.append(block);
+      });
+      content.append(card);
+    });
+  }
+
+  async function open() {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    searchInput.value = '';
+    content.textContent = 'Loading...';
+    try {
+      rows = await api('/api/management/students/all');
+      render();
+    } catch (err) {
+      content.textContent = err.message;
+    }
+    setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
+  }
+
+  function close() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    btn.focus();
+  }
+
+  btn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  searchInput.addEventListener('input', render);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+  });
+})();

@@ -1,0 +1,108 @@
+/* ===== Colour themes: management (indigo/violet/pink), teacher (emerald/teal), student (sunset) ===== */
+body[data-portal="management"] {
+  --accent: #4f46e5; --accent-dark: #3730a3; --soft: #eef2ff;
+  --grad: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777);
+  --bg: linear-gradient(180deg, #eef2ff 0%, #fdf2f8 100%);
+}
+body[data-portal="teacher"] {
+  --accent: #059669; --accent-dark: #047857; --soft: #ecfdf5;
+  --grad: linear-gradient(135deg, #059669, #0d9488 55%, #0891b2);
+  --bg: linear-gradient(180deg, #ecfdf5 0%, #ecfeff 100%);
+}
+body[data-portal="student"] {
+  --accent: #ea580c; --accent-dark: #c2410c; --soft: #fff7ed;
+  --grad: linear-gradient(135deg, #f97316, #ec4899 55%, #8b5cf6);
+  --bg: linear-gradient(180deg, #fff7ed 0%, #fdf4ff 100%);
+}
+
+body[data-portal] { background: var(--bg); background-attachment: fixed; min-height: 100vh; }
+body[data-portal] h1, body[data-portal] h2 { color: var(--accent-dark); }
+body[data-portal] th { color: var(--accent-dark); }
+
+/* Top bar */
+body[data-portal] .topbar { background: var(--grad); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
+body[data-portal] .topbar nav a.active { color: var(--accent-dark); }
+body[data-portal] .topbar strong { color: #fff; }
+
+/* Cards */
+body[data-portal] .card { border-top: 4px solid var(--accent); box-shadow: 0 2px 12px rgba(0, 0, 0, .06); }
+body[data-portal] a.card:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, .14); transform: translateY(-3px); transition: .2s; }
+body[data-portal] .badge { background: var(--soft); color: var(--accent-dark); }
+
+/* Main buttons (buttons with no special class) */
+body[data-portal] button:not([class]) { background: var(--grad); border: 0; color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .15); }
+body[data-portal] button:not([class]):hover { background: var(--grad); filter: brightness(1.12); transform: translateY(-1px); }
+body[data-portal] .topbar button { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .75); box-shadow: none; }
+body[data-portal] .topbar button:hover { background: rgba(255, 255, 255, .32); filter: none; }
+
+/* Class buttons on the Students page */
+.class-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+button.class-tab {
+  width: auto; margin: 0; padding: .55rem 1.1rem; border-radius: 999px;
+  border: 1.5px solid var(--accent, #17496e); background: #fff; color: var(--accent-dark, #17496e);
+  font-weight: 700; display: inline-flex; align-items: center; gap: .5rem;
+}
+button.class-tab:hover:not(.on) { background: var(--soft, #eef4f9); color: var(--accent-dark, #17496e); }
+button.class-tab.on, button.class-tab.on:hover {
+  background: var(--grad, #17496e); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+button.class-tab .count { background: rgba(0, 0, 0, .1); border-radius: 999px; padding: 0 .55rem; font-size: .8rem; }
+button.class-tab.on .count { background: rgba(255, 255, 255, .28); }
+
+/* ===== Manager dashboard ===== */
+@keyframes heroShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.hero {
+  background: linear-gradient(120deg, #4f46e5, #7c3aed, #db2777, #f97316);
+  background-size: 300% 300%;
+  animation: heroShift 14s ease infinite;
+  border-radius: 16px;
+  padding: 1.7rem 1.9rem;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, .35);
+}
+body[data-portal] .hero h1 { color: #fff; margin: 0 0 .3rem; }
+.hero p { color: rgba(255, 255, 255, .9); margin: 0; }
+.hero-badge { display: inline-block; margin-top: .9rem; background: rgba(255, 255, 255, .22); color: #fff; padding: .3rem .9rem; border-radius: 999px; font-weight: 700; }
+
+body[data-portal] .dash .stat { color: #fff; border: 0; }
+body[data-portal] .dash .stat strong, body[data-portal] .dash .stat .stat-num { color: #fff; }
+body[data-portal] .dash .stat .muted { color: rgba(255, 255, 255, .88); }
+.dash .stats .stat:nth-child(1) { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.dash .stats .stat:nth-child(2) { background: linear-gradient(135deg, #10b981, #059669); }
+.dash .stats .stat:nth-child(3) { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.dash .stats .stat:nth-child(4) { background: linear-gradient(135deg, #ec4899, #db2777); }
+.dash .stats .stat:nth-child(5) { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+
+.dash .bar-row:nth-child(5n+1) .bar { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+.dash .bar-row:nth-child(5n+2) .bar { background: linear-gradient(90deg, #10b981, #34d399); }
+.dash .bar-row:nth-child(5n+3) .bar { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.dash .bar-row:nth-child(5n+4) .bar { background: linear-gradient(90deg, #ec4899, #f472b6); }
+.dash .bar-row:nth-child(5n+5) .bar { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+
+body[data-portal] .dash .cards a.card:nth-child(1) { border-top-color: #6366f1; }
+body[data-portal] .dash .cards a.card:nth-child(2) { border-top-color: #10b981; }
+body[data-portal] .dash .cards a.card:nth-child(3) { border-top-color: #f59e0b; }
+body[data-portal] .dash .cards a.card:nth-child(4) { border-top-color: #ec4899; }
+
+/* ===== Teacher portal ===== */
+body[data-portal="teacher"] a.card h2 { color: #047857; }
+
+/* ===== Student portal: register icon and window ===== */
+@keyframes fabPulse { 0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, .55); } 70% { box-shadow: 0 0 0 16px rgba(236, 72, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); } }
+button.fab {
+  position: fixed; right: 1.2rem; bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  width: auto; margin: 0; padding: .85rem 1.4rem; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, #f97316, #ec4899 55%, #8b5cf6); color: #fff;
+  font-size: 1rem; font-weight: 700; z-index: 50; animation: fabPulse 2s infinite;
+}
+button.fab:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.fab-icon { font-size: 1.3rem; margin-right: .3rem; }
+
+.modal { position: fixed; inset: 0; z-index: 900; background: rgba(21, 32, 43, .55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-box { position: relative; width: 100%; max-width: 460px; background: #fff; border-radius: 16px; padding: 1.6rem; border-top: 6px solid #ec4899; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+button.modal-x { position: absolute; top: .7rem; right: .7rem; width: 2.2rem; height: 2.2rem; padding: 0; margin: 0; border-radius: 50%; background: #f3f4f6; color: #374151; border: 0; }
+
+/* Messages (also used on the Class requests page) */
+.banner { padding: .75rem 1rem; border-radius: 8px; font-weight: 600; border: 1px solid; }
+.banner.approved { background: #e3f3ea; color: #1b7a46; border-color: #1b7a46; }
+.banner.submitted { background: #fff4dc; color: #9a6200; border-color: #9a6200; }
+.banner.returned { background: #fde8e6; color: #b3261e; border-color: #b3261e; }

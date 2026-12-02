@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marks approval</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>Marks approval</h1>
+    <section class="card">
+      <label for="semesterId">Semester</label>
+      <select id="semesterId"></select>
+    </section>
+    <p id="message" class="success"></p>
+    <p id="error" class="error"></p>
+    <div id="groups"></div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/marks-monitor.js"></script>
+</body>
+</html>

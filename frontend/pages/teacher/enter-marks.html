@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enter marks</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/extras.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1 id="title">Enter marks</h1>
+    <p class="muted" id="sem"></p>
+
+    <div id="componentTabs" class="class-tabs"></div>
+    <p class="muted">The assignment, mid-exam and final exam marks of a student must add up to no more than 100. Each part is saved, submitted and approved on its own.</p>
+
+    <p id="banner" class="banner" hidden></p>
+    <section class="card">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Student</th><th>ID</th><th id="markHead">Mark</th><th>Other parts</th><th>Total</th><th>Status</th><th>Note</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+      <div class="actions">
+        <button id="saveBtn" class="secondary" type="button">💾 Save as draft</button>
+        <button id="submitBtn" type="button">📤 Submit for approval</button>
+        <span id="saveState" class="save-state"></span>
+      </div>
+      <p class="muted">A draft is private to you. You can keep editing until you submit. Ctrl + S also saves the draft.</p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/teacher.js"></script>
+  <script src="/js/enter-marks.js"></script>
+</body>
+</html>

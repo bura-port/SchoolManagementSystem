@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rank</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>🏆 Rank</h1>
+    <p class="muted">Ranks use only marks approved by management. A student is ranked when the assignment, mid-exam and final exam of every subject of the class are approved. Students with the same total share a rank.</p>
+
+    <section class="card">
+      <label for="semester">Semester</label>
+      <select id="semester"></select>
+    </section>
+
+    <div id="classTabs" class="class-tabs"></div>
+    <p id="error" class="error"></p>
+    <div id="rankBox"></div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/rank.js"></script>
+</body>
+</html>

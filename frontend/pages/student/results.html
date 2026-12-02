@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Results</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <strong>Buraticho School Student Portal</strong>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <section class="card">
+      <h1 id="studentName">My results</h1>
+      <p class="muted" id="studentInfo"></p>
+      <button id="printBtn" class="no-print" style="width:auto">Print or save as PDF</button>
+    </section>
+
+    <p id="regBanner" class="banner no-print" hidden></p>
+    <p id="error" class="error"></p>
+    <div id="results"></div>
+  </main>
+
+  <button id="regFab" class="fab no-print" type="button" hidden><span class="fab-icon">🎓</span> Register for next class</button>
+
+  <div id="regModal" class="modal no-print" role="dialog" aria-modal="true" aria-labelledby="regTitle" hidden>
+    <div class="modal-box">
+      <button id="regClose" class="modal-x" type="button" aria-label="Close">✕</button>
+      <h2 id="regTitle">Register for the next class</h2>
+      <p id="regInfo" class="muted"></p>
+      <form id="regForm">
+        <label for="regClass">Your class for the new academic year</label>
+        <select id="regClass" required></select>
+        <button type="submit">Send request</button>
+      </form>
+      <p id="regMsg" class="success"></p>
+      <p id="regErr" class="error"></p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

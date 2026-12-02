@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic terms</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>Academic years and semesters</h1>
+    <div class="cards">
+      <section class="card">
+        <h2>Add an academic year</h2>
+        <form id="yearForm" class="inline-form">
+          <input id="yearName" placeholder="e.g. 2026/2027" required>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Add a semester</h2>
+        <form id="semesterForm" class="form-grid">
+          <div>
+            <label for="yearId">Academic year</label>
+            <select id="yearId" required></select>
+          </div>
+          <div>
+            <label for="semesterName">Semester name</label>
+            <input id="semesterName" placeholder="e.g. Semester 1" required>
+          </div>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+    </div>
+    <p id="error" class="error"></p>
+    <div id="termList"></div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/terms.js"></script>
+</body>
+</html>

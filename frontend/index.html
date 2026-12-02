@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buraticho School Student Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/about.css">
+</head>
+<body>
+  <button id="aboutBtn" class="about-btn" type="button"><span class="wave"></span> About me</button>
+
+  <main class="login-box">
+    <h1>Buraticho School Students Portal</h1>
+    <p class="muted">Students: use your Student ID (for example S001). Teachers and staff: use your own ID.</p>
+    <form id="loginForm">
+      <label for="loginId">ID</label>
+      <input id="loginId" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="error" class="error"></p>
+      <button type="submit">Log in</button>
+    </form>
+  </main>
+  <footer class="credit"></footer>
+
+  <div id="aboutOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true">
+    <button id="aboutClose" class="close-btn" type="button" aria-label="Close">✕</button>
+    <div class="overlay-body">
+      <div class="avatar-wrap reveal" style="--i:0">
+        <img class="avatar-img" src="/me.jpg" alt="HUSSEN JEMAL">
+      </div>
+      <h1 id="aboutTitle" class="reveal" style="--i:1">HUSSEN JEMAL</h1>
+      <p class="muted reveal" style="--i:2">Developer of the Buraticho School Student Portal</p>
+
+      <section class="reveal" style="--i:3">
+        <h2>About this portal</h2>
+        <p>This portal was built for Buraticho School. It lets management register students and teachers, teachers enter marks, and students view their approved results securely.</p>
+      </section>
+
+      <section class="reveal" style="--i:4">
+        <h2>About me</h2>
+        <p> a former buraticho boarding school student and this is my first commercial project. 
+          I am doing other projects well.so if you have any idea contact  me.
+               THANKYOU FOR YOUR SUPPORT!!  </p>
+      </section>
+
+      <section class="reveal" style="--i:5">
+        <h2>Contact</h2>
+        <ul>
+          <li>Email:hussenjemal1233@gmai.com</li>
+          <li>Phone:+251934457168</li>
+          <li>Telegram:@domore450</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/about.js"></script>
+</body>
+</html>

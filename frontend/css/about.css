@@ -1,0 +1,134 @@
+/* ===== About me: corner button and full-screen panel ===== */
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 158, 91, .55); } 70% { box-shadow: 0 0 0 14px rgba(46, 158, 91, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 158, 91, 0); } }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* The corner button */
+button.about-btn {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: 1rem;
+  width: auto;
+  margin: 0;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  border: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  background: linear-gradient(135deg, #17496e, #1b7a46);
+  box-shadow: 0 4px 14px rgba(23, 73, 110, .35);
+  animation: pulse 2.4s infinite;
+}
+button.about-btn:hover:not(.secondary):not(.warn):not(.danger) {
+  background: linear-gradient(135deg, #1b7a46, #17496e);
+  transform: translateY(-2px) scale(1.05);
+}
+button.about-btn .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.5s infinite; }
+
+/* The panel: hidden until opened, then a circle grows out of the corner */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(27, 122, 70, .75) 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(46, 109, 164, .7) 0%, transparent 50%),
+    linear-gradient(160deg, #0b2a40, #17496e);
+  visibility: hidden;
+  clip-path: circle(0 at calc(100% - 4.5rem) 2.5rem);
+  transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s;
+}
+.overlay.open {
+  visibility: visible;
+  clip-path: circle(150% at calc(100% - 4.5rem) 2.5rem);
+  transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s;
+}
+.overlay .muted { color: #cfe3f1; }
+body.no-scroll { overflow: hidden; }
+
+.overlay-body { max-width: 720px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; text-align: center; }
+.overlay-body h1 { color: #fff; }
+.overlay-body section {
+  text-align: left;
+  margin-top: 1.75rem;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.overlay-body section h2 { margin-top: 0; color: #fff; }
+.overlay-body ul { padding-left: 1.2rem; }
+
+/* Cards rise in one after another */
+.overlay .reveal { opacity: 0; }
+.overlay.open .reveal { animation: rise .7s both; animation-delay: calc(.35s + var(--i, 0) * .12s); }
+
+/* Circular photo (or initials) with a rotating colour ring */
+.overlay .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto 1rem; animation: float 4s ease-in-out infinite; }
+.overlay .avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(#2e9e5b, #6fb2e6, #ffffff, #2e9e5b);
+  animation: spin 6s linear infinite;
+}
+.overlay .avatar, .overlay .avatar-img {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0;
+  border-radius: 50%;
+  border: 4px solid #0b2a40;
+  background: #0b2a40;
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: bold;
+}
+.overlay .avatar-img { display: block; object-fit: cover; object-position: center 20%; }
+
+/* The close button */
+button.close-btn {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: 1rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .45);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+button.close-btn:hover:not(.secondary):not(.warn):not(.danger) {
+  background: rgba(255, 255, 255, .3);
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.about-btn, button.about-btn .wave, .overlay .avatar-wrap, .overlay .avatar-wrap::before { animation: none; }
+  .overlay, .overlay.open { transition: none; }
+  .overlay.open .reveal { animation: none; opacity: 1; }
+}

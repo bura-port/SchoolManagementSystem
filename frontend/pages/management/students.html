@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>Students</h1>
+
+    <section class="card">
+      <h2>Register a student</h2>
+      <p class="muted">New students are registered in the current academic year.</p>
+      <form id="studentForm" class="form-grid">
+        <div>
+          <label for="fullName">Full name</label>
+          <input id="fullName" required>
+        </div>
+        <div>
+          <label for="classId">Class</label>
+          <select id="classId" required></select>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+    </section>
+
+    <section class="card" style="margin-top:1rem">
+      <label for="view">Academic year or semester</label>
+      <select id="view"></select>
+      <p class="muted">Students of other academic years are hidden here, not deleted. Choose their year, or one of its semesters, to see them.</p>
+    </section>
+
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="Search students by name or ID (all classes)" aria-label="Search students">
+    </div>
+
+    <div id="classTabs" class="class-tabs"></div>
+    <div id="studentPanel"></div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/students.js"></script>
+</body>
+</html>

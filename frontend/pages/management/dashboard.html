@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Management Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page dash">
+    <h1 class="slow" style="--i:0">Welcome, management</h1>
+    <p class="muted slow" style="--i:0">A summary of your school.</p>
+
+    <div class="stats">
+      <div class="card stat slow" style="--i:1">
+        <span class="stat-num" id="statStudents">0</span>
+        <strong>Students</strong>
+        <span class="muted" id="subStudents"></span>
+      </div>
+      <div class="card stat slow" style="--i:2">
+        <span class="stat-num" id="statTeachers">0</span>
+        <strong>Teachers</strong>
+        <span class="muted" id="subTeachers"></span>
+      </div>
+      <div class="card stat slow" style="--i:3">
+        <span class="stat-num" id="statClasses">0</span>
+        <strong>Classes</strong>
+        <span class="muted" id="subClasses"></span>
+      </div>
+      <div class="card stat slow" style="--i:4">
+        <span class="stat-num" id="statSubjects">0</span>
+        <strong>Subjects</strong>
+        <span class="muted" id="subSubjects"></span>
+      </div>
+      <div class="card stat slow" style="--i:5">
+        <span class="stat-num" id="statRequests">0</span>
+        <strong>Class requests</strong>
+        <span class="muted" id="subRequests"></span>
+      </div>
+    </div>
+
+    <section class="card slow" style="margin-top:1rem; --i:6">
+      <h2>Students per class</h2>
+      <div id="classBars"></div>
+    </section>
+
+    <h2 class="slow" style="margin-top:1.5rem; --i:7">Manage</h2>
+    <div class="cards slow" style="--i:7">
+      <a class="card" href="/pages/management/students.html">
+        <h2>Students</h2>
+        <p class="muted">Register students and manage their records.</p>
+      </a>
+      <a class="card" href="/pages/management/teachers.html">
+        <h2>Teachers</h2>
+        <p class="muted">Register teachers and manage their accounts.</p>
+      </a>
+      <a class="card" href="/pages/management/classes-subjects.html">
+        <h2>Classes and subjects</h2>
+        <p class="muted">Add or remove classes and subjects.</p>
+      </a>
+      <a class="card" href="/pages/management/promotions.html">
+        <h2>Class requests</h2>
+        <p class="muted">Approve students' requests for the next class.</p>
+      </a>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

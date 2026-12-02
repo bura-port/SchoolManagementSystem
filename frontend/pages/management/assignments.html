@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignments</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>Teacher assignments</h1>
+    <section class="card">
+      <h2>Assign a teacher</h2>
+      <form id="assignForm" class="form-grid">
+        <div>
+          <label for="teacherId">Teacher</label>
+          <select id="teacherId" required></select>
+        </div>
+        <div>
+          <label for="classId">Class</label>
+          <select id="classId" required></select>
+        </div>
+        <div>
+          <label for="subjectId">Subject</label>
+          <select id="subjectId" required></select>
+        </div>
+        <button type="submit">Assign</button>
+      </form>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+    </section>
+    <section class="card" style="margin-top:1rem">
+      <h2>Current assignments</h2>
+      <table>
+        <thead><tr><th>Class</th><th>Subject</th><th>Teacher</th><th></th></tr></thead>
+        <tbody id="assignRows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/assignments.js"></script>
+</body>
+</html>
