@@ -3,61 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Buraticho School Student Portal</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/about.css">
+  <title>BURATICHO BOARDING SCHOOL</title>
+  <link rel="stylesheet" href="/css/landing.css?v=2">
+  <link rel="stylesheet" href="/css/landing-news.css">
 </head>
-<body>
-  <button id="aboutBtn" class="about-btn" type="button"><span class="wave"></span> About me</button>
+<body class="landing">
+  <header class="l-top">
+    <a class="l-brand" href="/">🏫 BURATICHO BOARDING SCHOOL</a>
+    <nav class="l-nav" aria-label="Main menu">
+      <a href="/login.html"> E-learning</a>
+      <a href="/apply.html"> New applicants</a>
+      <button id="aboutBtn" type="button" aria-haspopup="dialog"> About me</button>
+    </nav>
+  </header>
 
-  <main class="login-box">
-    <h1>Buraticho School Students Portal</h1>
-    <p class="muted">Students: use your Student ID (for example S001). Teachers and staff: use your own ID.</p>
-    <form id="loginForm">
-      <label for="loginId">ID</label>
-      <input id="loginId" autocomplete="username" required>
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <p id="error" class="error"></p>
-      <button type="submit">Log in</button>
-    </form>
-  </main>
-  <footer class="credit"></footer>
+  <section class="l-hero">
+    <h1>WELCOME TO BURATICHO BOARDING SCHOOL</h1>
+    <h2>The place where you get your foundation and co-ordination within educated community!!</h2>
+    <div class="l-buttons">
+      <a class="l-btn l-btn-main" href="/login.html"> E-learning</a>
+      <a class="l-btn l-btn-alt" href="/apply.html"> New applicants</a>
+    </div>
+  </section>
 
-  <div id="aboutOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true">
-    <button id="aboutClose" class="close-btn" type="button" aria-label="Close">✕</button>
-    <div class="overlay-body">
-      <div class="avatar-wrap reveal" style="--i:0">
-        <img class="avatar-img" src="/me.jpg" alt="HUSSEN JEMAL">
-      </div>
-      <h1 id="aboutTitle" class="reveal" style="--i:1">HUSSEN JEMAL</h1>
-      <p class="muted reveal" style="--i:2">Developer of the Buraticho School Student Portal</p>
+  <main class="l-main">
+    <section class="l-card" id="newsCard" hidden>
+      <h2> News and announcements</h2>
+      <div id="newsList"></div>
+    </section>
 
-      <section class="reveal" style="--i:3">
-        <h2>About this portal</h2>
-        <p>This portal was built for Buraticho School. It lets management register students and teachers, teachers enter marks, and students view their approved results securely.</p>
+    <section class="l-card">
+      <h2>About our school</h2>
+      <h3>ስለ ትምህርት ቤታችን</h3>
+<p>የቡራቲቾ አዳሪ ትምህርት ቤታችን ተማሪዎችን በትምህርት ውጤታማ፣ በሥነ-ምግባር የተሟሉ፣ በማህበራዊ ኃላፊነት የበሰሉና ለወደፊት ሕይወታቸው የተዘጋጁ ዜጎች ለማፍራት የተቋቋመ የትምህርትና የሥነ-ምግባር ማዕከል ነው።</p>
+
+<p>ትምህርትን ከመማር ባለፈ የተማሪዎችን አጠቃላይ እድገት በማስቀደም፣ ምቹና ደህንነቱ የተጠበቀ የመማሪያና የመኖሪያ አካባቢ፣ ጥራት ያለው ትምህርት፣ የሥነ-ምግባር አስተዳደግና የተለያዩ የተሰጥኦ ማበልጸጊያ እድሎችን እናቀርባለን።
+
+ዓላማችን የዛሬን ተማሪዎች የነገ መሪዎች፣ ፈጣሪዎች፣ ተመራማሪዎችና የሀገር ተስፋ ማድረግ ነው።</p>
+    </section>
+
+    <div class="l-grid">
+      <section class="l-card">
+        <h2> Our mission</h2>
+        <h3>ተልዕኮ</h3>
+        <p>ተማሪዎችን በዘመናዊና ጥራት ባለው ትምህርት፣ በብቁ መምህራን፣ በተሟላ የመማሪያና የመኖሪያ አገልግሎት እንዲሁም በጠንካራ የሥነ-ምግባር አስተዳደግ በማብቃት፣ ችግር ፈቺ፣ ራሳቸውን የሚችሉና ለማህበረሰባቸው አስተዋጽኦ የሚያደርጉ ዜጎችን ማፍራት።</p>
+        
       </section>
-
-      <section class="reveal" style="--i:4">
-        <h2>About me</h2>
-        <p> a former buraticho boarding school student and this is my first commercial project. 
-          I am doing other projects well.so if you have any idea contact  me.
-               THANKYOU FOR YOUR SUPPORT!!  </p>
+      <section class="l-card">
+        <h2> Our vision</h2>
+        <h3>ራዕይ</h3>
+        <p>በትምህርት ጥራት፣ በሥነ-ምግባር አስተዳደግ፣ በፈጠራና በዘመናዊ የትምህርት አተገባበር በአገር ደረጃ ተመራጭና ተምሳሌታዊ የአዳሪ ትምህርት ተቋም መሆን።</p>
       </section>
-
-      <section class="reveal" style="--i:5">
-        <h2>Contact</h2>
-        <ul>
-          <li>Email:hussenjemal1233@gmai.com</li>
-          <li>Phone:+251934457168</li>
-          <li>Telegram:@domore450</li>
-        </ul>
+      <section class="l-card">
+        <h2> Find us</h2>
+        <h3>መገኛችን</h3>
+        <p>ሃላባ ቁሊቶ </p>
       </section>
     </div>
-  </div>
 
-  <script src="/js/api.js"></script>
-  <script src="/js/auth.js"></script>
-  <script src="/js/about.js"></script>
+    <section class="l-card">
+      <h2> E-learning portal</h2>
+      <p>Students see their approved marks, grades, rank and attendance. Teachers enter marks and attendance. The school office manages students, results and announcements, all in one place. Choose <strong>E-learning</strong> to log in.</p>
+    </section>
+
+    <section class="l-card">
+      <h2> New applicants</h2>
+      <p>Want to join Buraticho School? Choose <strong>New applicants</strong>, fill in the form and upload your Grade 8 certificate, Grade 6 certificate and Grade 7 and 8 transcript.</p>
+      <div id="applicantNewsBox" class="applicant-box" hidden>
+        <h3 class="news-head">📢 Latest notices for applicants</h3>
+        <div id="applicantNews"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-foot">
+    <div class="l-credit">BURATICHO BOARDING SCHOOL SINCE 2012 E.C</div>
+    <h3 style="text-align:left"> developed by Hussen Jemal </h3>
+  </footer>
+
+  <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+    <div class="about-scroll">
+      <div class="about-bar">
+        <span class="about-bar-title"> About me</span>
+        <button id="aboutClose" class="about-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="about-body">
+        <div class="about-avatar-wrap">
+          <img id="aboutPhoto" class="about-photo" src="/me.jpg" alt="HUSSEN JEMAL" width="120" height="120">
+        </div>
+        <h2 id="aboutTitle">HUSSEN JEMAL</h2>
+        <p class="about-sub">Developer of the Buraticho School Student Portal</p>
+
+        <section class="about-card">
+          <h3>About this portal</h3>
+          <p>This portal was built for Buraticho School. It lets management register students and teachers, teachers enter marks, and students view their approved results securely.</p>
+        </section>
+
+        <section class="about-card">
+          <h3>About me</h3>
+          <p>I am the former student of buraticho school.I belive that this software helps to trasform buraticho toward digital world.
+            I am developing other softwares well.for any project developement or other ideas,just contact me,</p>
+            <h4>Thankyou</h4>
+          
+        </section>
+
+        <section class="about-card">
+          <h3>Contact</h3>
+          <ul>
+            <li>Email:hussenjemal1233@gmail.com</li>
+            <li>Phone:+251934457168</li>
+            <li>telegram:@domore450</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/js/landing.js?v=2"></script>
+  <script src="/js/landing-news.js"></script>
 </body>
 </html>

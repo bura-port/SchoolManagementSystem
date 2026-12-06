@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backups</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>💾 Backups</h1>
+    <section class="card">
+      <p>The system saves a backup of the whole database by itself about once a day and keeps the latest 14. You can also make one now and download it to keep on your own computer or a flash disk.</p>
+      <p class="muted">A backup contains everything: students, marks, applications and their documents. Keep downloaded copies safe and private.</p>
+      <button id="createBtn" type="button" style="width:auto">➕ Create a backup now</button>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+    </section>
+
+    <section class="card" style="margin-top:1rem">
+      <h2>Saved backups</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>File</th><th>Type</th><th>Size</th><th>Date</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted"></p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/backups.js"></script>
+</body>
+</html>

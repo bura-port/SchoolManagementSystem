@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New applicants</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>🆕 New applicants</h1>
+    <p class="muted">Applications sent from the school's website. They stay here, with their documents, until you delete them.</p>
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="Search by name, school, zone, woreda, kebele or phone" aria-label="Search applicants">
+    </div>
+    <p id="summary" class="muted"></p>
+    <p id="error" class="error"></p>
+    <div id="list"></div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/applicants.js"></script>
+</body>
+</html>

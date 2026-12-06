@@ -1,0 +1,89 @@
+/* ===== Responsive layer: phones, tablets, desktops and zoom ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-wrap: break-word; min-height: 100vh; min-height: 100dvh; }
+img, video, canvas, svg { max-width: 100%; height: auto; }
+input, select, textarea, button { max-width: 100%; }
+h1 { font-size: clamp(1.4rem, 5vw, 1.9rem); }
+
+/* Phones with notches: keep content inside the safe area */
+.topbar { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); gap: .5rem 1rem; }
+.page { width: 100%; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+
+/* Grids that never overflow the screen */
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.form-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.grid2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.podium { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.kv { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.report-info { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+
+/* Rows that wrap instead of overflowing */
+.row-head, .class-head, .app-head, .year-head, .class-line { flex-wrap: wrap; gap: .5rem 1rem; }
+.inline-form { flex-wrap: wrap; }
+.inline-form input, .inline-form select { flex: 1 1 12rem; min-width: 0; }
+.actions, .row-actions, .chips { flex-wrap: wrap; }
+.search { max-width: 100%; }
+.apply-top { flex-wrap: wrap; gap: .5rem 1rem; }
+.login-box { width: min(440px, calc(100% - 2rem)); max-width: none; margin: clamp(1rem, 8vh, 6rem) auto; }
+
+/* Windows and buttons that fit short screens */
+.all-overlay { height: 100vh; height: 100dvh; overscroll-behavior: contain; }
+.all-close { width: 44px; height: 44px; }
+.modal-box { max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
+button.fab { max-width: calc(100% - 2rem); white-space: normal; text-align: center; }
+@media (max-height: 560px) { .modal { align-items: flex-start; overflow-y: auto; } }
+
+.nav-toggle { display: none; }
+
+/* ----- Tablets and phones: the long menu folds into a button ----- */
+@media (max-width: 960px) {
+  .topbar { flex-wrap: wrap; align-items: center; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: .4rem;
+    width: auto; margin: 0; padding: .5rem 1.1rem; min-height: 44px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .75);
+    background: rgba(255, 255, 255, .2); color: #fff; font-weight: 700; cursor: pointer;
+  }
+  .topbar nav { display: none; order: 3; width: 100%; flex-direction: column; gap: .3rem; padding-top: .4rem; }
+  .topbar.nav-open nav { display: flex; }
+  .topbar nav a { width: 100%; padding: .7rem 1rem; }
+  .topbar > span { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .4rem; }
+}
+
+/* ----- Phones and small tablets: tables scroll sideways, the round menu becomes a row ----- */
+@media (max-width: 820px) {
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  th, td { padding: .45rem .55rem; }
+
+  .radial::before { display: none; }
+  .radial .radial-item::after { display: none; }
+  .radial.open .radial-item { transform: translate(calc(var(--i, 0) * -54px - 54px), 0) scale(1); }
+  .radial.open .radial-item:hover { transform: translate(calc(var(--i, 0) * -54px - 54px), 0) scale(1.1); }
+}
+
+/* ----- Touch screens: big targets, no zoom-on-focus on iPhones ----- */
+@media (max-width: 760px), (pointer: coarse) {
+  button, select, input[type="date"], input[type="file"], .pill-link { min-height: 44px; }
+  input, select, textarea { font-size: 16px; }
+  body[data-portal] { background-attachment: scroll; }
+}
+
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: minmax(4.5rem, 7rem) 1fr 2.2rem; gap: .5rem; }
+  .stat-num { font-size: 2rem; }
+  .hero { padding: 1.2rem; }
+  .login-box { padding: 1.2rem; }
+  .card { padding: .85rem; }
+  .class-tab { padding: .5rem .9rem; }
+  .all-body { padding-top: 4rem; }
+  .file-row { align-items: flex-start; }
+}
+
+@media (max-width: 480px) { html { font-size: 100%; } }
+
+@media print {
+  table { display: table !important; overflow: visible !important; }
+  .nav-toggle, .fab { display: none !important; }
+}

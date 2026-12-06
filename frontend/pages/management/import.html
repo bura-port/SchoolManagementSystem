@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import students</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/part2.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>📥 Import students</h1>
+
+    <section class="card import-box">
+      <p>Register many students at once. You need two columns: the student's <strong>full name</strong> and the <strong>class</strong>. The class must already exist, for example <em>Grade 9A</em>. New students are registered in the current academic year.</p>
+      <ol class="import-steps">
+        <li><strong>From Excel:</strong> select the two columns (name, then class), copy them with Ctrl + C, and paste into the box below.</li>
+        <li><strong>Or with a file:</strong> in Excel choose <em>File → Save As → CSV</em>, then choose that file below.</li>
+      </ol>
+
+      <label for="csvFile">Choose a CSV file</label>
+      <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain">
+
+      <label for="paste">...or paste the two columns here</label>
+      <textarea id="paste"></textarea>
+
+      <p id="error" class="error"></p>
+      <button id="previewBtn" type="button" class="secondary">🔍 Check the list</button>
+    </section>
+
+    <section class="card" id="previewCard" style="margin-top:1rem" hidden>
+      <h2>Check before importing</h2>
+      <p id="previewSummary" class="muted"></p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Full name</th><th>Class</th><th>Result</th></tr></thead>
+          <tbody id="previewRows"></tbody>
+        </table>
+      </div>
+      <p class="muted">Only the ✅ rows are registered. Every new student gets the next free ID and the default password.</p>
+      <button id="importBtn" type="button">✅ Import the valid students</button>
+    </section>
+
+    <section class="card" id="resultCard" style="margin-top:1rem" hidden>
+      <h2>Students registered</h2>
+      <p id="resultSummary" class="success"></p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Student ID</th><th>Full name</th><th>Class</th></tr></thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+      <button id="downloadBtn" type="button" class="secondary" style="width:auto">⬇ Download this list (CSV)</button>
+      <p class="muted">Give each student their ID. They log in with the default password and must choose their own.</p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/import.js"></script>
+</body>
+</html>

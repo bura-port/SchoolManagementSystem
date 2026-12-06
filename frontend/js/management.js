@@ -8,15 +8,24 @@ document.body.dataset.portal = 'management';
 });
 
 const MENU = [
-  ['📊', 'Dashboard', '/pages/management/dashboard.html'],
-  ['📚', 'Classes and subjects', '/pages/management/classes-subjects.html'],
-  ['🍎', 'Teachers', '/pages/management/teachers.html'],
-  ['🎓', 'Students', '/pages/management/students.html'],
-  ['📝', 'Assignments', '/pages/management/assignments.html'],
-  ['📅', 'Academic terms', '/pages/management/terms.html'],
-  ['✅', 'Marks approval', '/pages/management/marks-monitor.html'],
-  ['🏆', 'Rank', '/pages/management/rank.html'],
-  ['📨', 'Class requests', '/pages/management/promotions.html']
+  ['', 'Dashboard', '/pages/management/dashboard.html'],
+  ['', 'Classes and subjects', '/pages/management/classes-subjects.html'],
+  ['', 'Teachers', '/pages/management/teachers.html'],
+  ['', 'Students', '/pages/management/students.html'],
+  ['', 'Import', '/pages/management/import.html'],
+  ['', 'Print lists', '/pages/management/print-lists.html'],
+  ['', 'Assignments', '/pages/management/assignments.html'],
+  ['', 'Academic terms', '/pages/management/terms.html'],
+  ['', 'Timetable', '/pages/management/timetable.html'],
+  ['', 'Marks approval', '/pages/management/marks-monitor.html'],
+  ['', 'Reports', '/pages/management/reports.html'],
+  ['', 'Rank', '/pages/management/rank.html'],
+  ['', 'Class requests', '/pages/management/promotions.html'],
+  ['', 'Attendance', '/pages/management/attendance.html'],
+  ['', 'Announcements', '/pages/management/announcements.html'],
+  ['', 'New applicants', '/pages/management/applicants.html'],
+  ['', 'Backups', '/pages/management/backups.html'],
+  ['', 'Security', '/pages/management/security.html']
 ];
 
 const nav = document.getElementById('nav');
@@ -35,7 +44,7 @@ if (nav) {
 }
 
 api('/api/auth/me').then(user => {
-  if (user.role !== 'management') { location.href = '/'; return; }
+  if (user.role !== 'management') { location.href = '/login.html'; return; }
   const who = document.getElementById('who');
   if (who) who.textContent = user.loginId;
 });
@@ -131,7 +140,7 @@ async function resetPassword(userId, name) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'all-btn';
-  btn.textContent = '👥 All students';
+  btn.textContent = ' All students';
   right.prepend(btn);
 
   const overlay = document.createElement('div');

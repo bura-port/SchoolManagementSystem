@@ -1,0 +1,35 @@
+[hidden] { display: none !important; }
+
+/* 🔑 Password link in the top bar */
+.pw-link { color: #fff; text-decoration: none; margin-right: .6rem; border: 1px solid rgba(255, 255, 255, .65); padding: .4rem .9rem; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.pw-link:hover { background: rgba(255, 255, 255, .25); }
+
+/* 📢 Announcements */
+.announce-item { padding: .6rem 0 .6rem 1rem; border-left: 4px solid #7c3aed; margin-top: .7rem; }
+.announce-item p { margin: .3rem 0 0; white-space: pre-wrap; }
+textarea { width: 100%; padding: .6rem; margin-top: .3rem; border: 1px solid #b8c4ce; border-radius: 6px; font: inherit; min-height: 6rem; resize: vertical; }
+
+/* Search box */
+.search { display: flex; align-items: center; gap: .6rem; background: #fff; border: 1.5px solid #c9dbe8; border-radius: 999px; padding: .3rem 1.1rem; margin-top: 1rem; max-width: 520px; }
+.search input { border: 0; outline: none; margin: 0; padding: .45rem 0; background: transparent; font-size: 1rem; width: 100%; }
+
+/* New applicants form (public) */
+.apply-top { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.2rem; background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777); color: #fff; }
+.apply-top a { color: #fff; font-weight: 600; text-decoration: none; }
+.apply-wrap { max-width: 720px; margin: 1.5rem auto; padding: 0 1rem 2rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+.hint { font-size: .9rem; color: #5d6b79; margin-top: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* New applicants (manager) */
+.app-card { margin-top: 1rem; }
+.app-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.app-head h2 { margin: 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem 1.2rem; margin: .8rem 0; }
+.kv span { display: block; font-size: .8rem; color: #5d6b79; }
+.file-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .4rem 0; border-top: 1px solid #e6ebef; }
+.file-row strong { min-width: 12rem; }
+a.pill-link { display: inline-block; padding: .3rem .9rem; border-radius: 999px; border: 1.5px solid #c9dbe8; background: #eef4f9; color: #17496e; font-weight: 600; text-decoration: none; font-size: .9rem; }
+a.pill-link:hover { background: #17496e; color: #fff; }
+
+@media print { .pw-link { display: none; } }

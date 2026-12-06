@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const db = require('../config/database');
+const limiter = require('../services/loginLimiter');
 
 const HOME = {
   management: '/pages/management/dashboard.html',
@@ -9,15 +10,26 @@ const HOME = {
 const CHANGE_PAGE = '/pages/shared/change-password.html';
 const IDLE_MINUTES = 5;
 
+const tooMany = (minutes) =>
+  'Too many wrong passwords. Please wait ' + minutes + ' minute' + (minutes === 1 ? '' : 's') + ' and try again.';
+
 exports.login = (req, res) => {
-  const loginId = String((req.body && req.body.loginId) || '').trim();
+  const loginId = String((req.body && req.body.loginId) || '').trim().slice(0, 60);
   const password = String((req.body && req.body.password) || '');
+  const keys = limiter.keysFor(loginId, limiter.clientIp(req));
+
+  // Locked? Refuse before looking at the password
+  const wait = limiter.minutesLeft(keys);
+  if (wait) return res.status(429).json({ error: tooMany(wait) });
 
   const user = db
     .prepare('SELECT * FROM users WHERE login_id = ? AND is_active = 1')
     .get(loginId);
 
   if (!user || !bcrypt.compareSync(password, user.password_hash)) {
+    limiter.recordFailure(keys);
+    const left = limiter.minutesLeft(keys);
+    if (left) return res.status(429).json({ error: tooMany(left) });
     return res.status(401).json({ error: 'Incorrect ID or password' });
   }
 
@@ -35,6 +47,8 @@ exports.login = (req, res) => {
       });
     }
   }
+
+  limiter.clear(keys[0].key); // a correct password resets the count
 
   req.session.regenerate(err => {
     if (err) return res.status(500).json({ error: 'Login failed' });

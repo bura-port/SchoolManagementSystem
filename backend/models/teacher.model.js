@@ -23,11 +23,12 @@ exports.setActive = (id, active) => db.prepare(
   "UPDATE users SET is_active = ? WHERE id = ? AND role = 'teacher'"
 ).run(active ? 1 : 0, id);
 
-// True if the teacher's name appears on any marks or history
+// True if the teacher's name appears on any marks, history or attendance
 exports.inUse = (id) => {
   const entered = db.prepare('SELECT COUNT(*) AS n FROM marks WHERE entered_by = ?').get(id).n;
   const logged = db.prepare('SELECT COUNT(*) AS n FROM audit_log WHERE changed_by = ?').get(id).n;
-  return entered + logged > 0;
+  const attended = db.prepare('SELECT COUNT(*) AS n FROM attendance WHERE marked_by = ?').get(id).n;
+  return entered + logged + attended > 0;
 };
 
 // Deletes the teacher and their class assignments

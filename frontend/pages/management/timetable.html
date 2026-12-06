@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/phase3.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>🗓 Timetable</h1>
+    <p class="muted">Choose a class, pick a subject for each lesson, then save. The teacher under each lesson comes from the Assignments page. A teacher cannot be in two classes at the same time. The period times (for example 08:00–08:40) are the same for every class.</p>
+
+    <div id="classTabs" class="class-tabs"></div>
+
+    <section class="card" style="margin-top:1rem">
+      <h2 id="title">Timetable</h2>
+      <div id="grid"></div>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+      <div class="actions">
+        <button id="saveBtn" type="button">💾 Save timetable</button>
+        <button id="clearBtn" type="button" class="danger">Clear all lessons</button>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/timetable-admin.js"></script>
+</body>
+</html>

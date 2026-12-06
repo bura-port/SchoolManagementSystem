@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>New applicants · Buraticho School</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/features.css">
+  <link rel="stylesheet" href="/css/landing-news.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header class="apply-top">
+    <strong>🏫 Buraticho School</strong>
+    <a href="/">← Home</a>
+  </header>
+
+  <main class="apply-wrap">
+    <section class="card" id="formCard">
+      <h1>New applicants</h1>
+      <p class="muted">Fill in this form and upload your documents. The school office will review your application.</p>
+
+      <form id="applyForm">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" maxlength="100" autocomplete="name" required>
+
+        <label for="school">Your elementary school</label>
+        <input id="school" name="school" maxlength="100" required>
+
+        <div class="grid2">
+          <div>
+            <label for="zone">Zone</label>
+            <input id="zone" name="zone" maxlength="60" required>
+          </div>
+          <div>
+            <label for="woreda">Woreda</label>
+            <input id="woreda" name="woreda" maxlength="60" required>
+          </div>
+        </div>
+
+        <label for="kebele">Kebele</label>
+        <input id="kebele" name="kebele" maxlength="60" required>
+
+        <div class="grid2">
+          <div>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="phone2">Other phone number (optional)</label>
+            <input id="phone2" name="phone2" type="tel" maxlength="20">
+          </div>
+        </div>
+
+        <h2>Documents</h2>
+        <p class="hint">Upload a clear photo (JPG, PNG or WebP) or a PDF. Each file can be up to 5 MB.</p>
+
+        <label for="cert8">Grade 8 certificate</label>
+        <input type="file" id="cert8" name="cert8" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required>
+
+        <label for="cert6">Grade 6 certificate</label>
+        <input type="file" id="cert6" name="cert6" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required>
+
+        <label for="transcript">Grade 7 and 8 transcript (you can choose up to 4 files)</label>
+        <input type="file" id="transcript" name="transcript" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required>
+
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p id="error" class="error"></p>
+        <button type="submit" id="submitBtn">Send application</button>
+      </form>
+    </section>
+
+    <section class="card" id="doneCard" hidden>
+      <h1>✅ Application received</h1>
+      <p>Thank you. Your application was sent to the school office.</p>
+      <p>Your reference number is <strong id="reference"></strong>. Please keep it.</p>
+      <p><a href="/">← Back to the welcome page</a></p>
+    </section>
+  </main>
+
+  <script src="/js/apply.js"></script>
+  <script src="/js/apply-news.js"></script>
+</body>
+</html>

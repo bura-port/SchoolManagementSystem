@@ -67,10 +67,11 @@ exports.moveClass = db.transaction((id, classId, yearId) => {
   return true;
 });
 
-// Deletes the student, their requests, enrollments, marks and the history of those marks
+// Deletes the student, their requests, enrollments, attendance, marks and the history of those marks
 exports.remove = db.transaction((id) => {
   db.prepare('DELETE FROM promotion_requests WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM enrollments WHERE student_id = ?').run(id);
+  db.prepare('DELETE FROM attendance WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM audit_log WHERE mark_id IN (SELECT id FROM marks WHERE student_id = ?)').run(id);
   db.prepare('DELETE FROM marks WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM students WHERE user_id = ?').run(id);

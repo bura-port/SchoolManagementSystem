@@ -94,4 +94,56 @@ if (!markColumns.some(c => c.name === 'component')) {
   db.pragma('foreign_keys = ON');
 }
 
+// ---------- New applicants (the public application form) ----------
+db.exec(`
+  CREATE TABLE IF NOT EXISTS applications (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name         TEXT NOT NULL,
+    elementary_school TEXT NOT NULL,
+    zone              TEXT NOT NULL,
+    woreda            TEXT NOT NULL,
+    kebele            TEXT NOT NULL,
+    phone             TEXT NOT NULL,
+    phone2            TEXT,
+    created_at        TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS application_files (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    application_id INTEGER NOT NULL REFERENCES applications(id),
+    kind           TEXT NOT NULL
+                   CHECK (kind IN ('grade8_certificate', 'grade6_certificate', 'transcript')),
+    original_name  TEXT NOT NULL,
+    mime           TEXT NOT NULL,
+    size           INTEGER NOT NULL,
+    data           BLOB NOT NULL
+  );
+`);
+
+// ---------- Announcements ----------
+db.exec(`
+  CREATE TABLE IF NOT EXISTS announcements (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    title      TEXT NOT NULL,
+    body       TEXT NOT NULL,
+    audience   TEXT NOT NULL DEFAULT 'all' CHECK (audience IN ('all', 'teachers', 'students')),
+    created_by INTEGER NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )
+`);
+
+// ---------- Attendance (used in Part 2) ----------
+db.exec(`
+  CREATE TABLE IF NOT EXISTS attendance (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL REFERENCES students(user_id),
+    subject_id INTEGER NOT NULL REFERENCES subjects(id),
+    class_id   INTEGER NOT NULL REFERENCES classes(id),
+    date       TEXT NOT NULL,
+    status     TEXT NOT NULL CHECK (status IN ('present', 'absent', 'late', 'excused')),
+    marked_by  INTEGER NOT NULL REFERENCES users(id),
+    UNIQUE (student_id, subject_id, date)
+  )
+`);
+
 module.exports = db;

@@ -1,0 +1,47 @@
+const router = require('express').Router();
+const multer = require('multer');
+const applications = require('../controllers/applications.controller');
+const announcements = require('../controllers/announcements.controller');
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 6, fields: 12, fieldSize: 500 }
+}).fields([
+  { name: 'cert8', maxCount: 1 },
+  { name: 'cert6', maxCount: 1 },
+  { name: 'transcript', maxCount: 4 }
+]);
+
+// At most 5 applications per hour from one connection
+const hits = new Map();
+function limit(req, res, next) {
+  const ip = req.headers['cf-connecting-ip'] || req.ip;
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter(t => now - t < 60 * 60 * 1000);
+  if (recent.length >= 5) {
+    return res.status(429).json({ error: 'Too many applications from this connection. Please try again later.' });
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  next();
+}
+
+function uploadMessage(err) {
+  if (err.code === 'LIMIT_FILE_SIZE') return 'Each file must be 5 MB or smaller.';
+  if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
+    return 'Too many files. Upload one file for each certificate and up to 4 for the transcript.';
+  }
+  return 'The upload could not be read. Please try again.';
+}
+
+// Public notices for the welcome page and the application page
+router.get('/announcements', announcements.publicList);
+
+router.post('/apply', limit, (req, res, next) => {
+  upload(req, res, (err) => {
+    if (err) return res.status(400).json({ error: uploadMessage(err) });
+    next();
+  });
+}, applications.submit);
+
+module.exports = router;

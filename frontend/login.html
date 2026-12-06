@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>E-learning · Buraticho School</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <main class="login-box">
+    <h1>Buraticho School Students Portal</h1>
+    <p class="muted">Students: use your Student ID (for example S001). Teachers and staff: use your own ID.</p>
+    <form id="loginForm">
+      <label for="loginId">ID</label>
+      <input id="loginId" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="error" class="error"></p>
+      <button type="submit">Log in</button>
+    </form>
+    <p style="text-align:center"><a href="/">←main page</a></p>
+  </main>
+  <footer class="credit"> </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

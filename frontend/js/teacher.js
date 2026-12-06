@@ -7,6 +7,8 @@ document.head.append(themeLink);
 
 const MENU = [
   ['🏫', 'My classes', '/pages/teacher/my-classes.html'],
+  ['📅', 'Timetable', '/pages/teacher/timetable.html'],
+  ['🗓', 'Attendance', '/pages/teacher/attendance.html'],
   ['📋', 'Submissions', '/pages/teacher/submissions.html']
 ];
 
@@ -26,7 +28,7 @@ if (nav) {
 }
 
 api('/api/auth/me').then(user => {
-  if (user.role !== 'teacher') { location.href = '/'; return; }
+  if (user.role !== 'teacher') { location.href = '/login.html'; return; }
   const who = document.getElementById('who');
   if (who) who.textContent = user.loginId;
 });

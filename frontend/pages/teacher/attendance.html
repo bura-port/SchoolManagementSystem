@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/part2.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>🗓 Attendance</h1>
+    <section class="card">
+      <div class="grid2">
+        <div>
+          <label for="assignment">Class and subject</label>
+          <select id="assignment"></select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1rem">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Student</th><th>ID</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+      <div class="actions">
+        <button id="allPresent" class="secondary" type="button">✅ Mark all present</button>
+        <button id="saveBtn" type="button">💾 Save attendance</button>
+      </div>
+      <p class="muted">Choose a date, mark each student, then save. Saving the same date again updates it. Students see their own attendance.</p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/teacher.js"></script>
+  <script src="/js/attendance.js"></script>
+</body>
+</html>

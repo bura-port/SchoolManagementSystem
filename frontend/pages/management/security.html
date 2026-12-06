@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>🔒 Security</h1>
+    <section class="card">
+      <h2>Login protection</h2>
+      <p>After <strong>5 wrong passwords</strong> for one ID from one connection, that ID is locked for <strong>15 minutes</strong> from that connection. After <strong>20 wrong passwords</strong> from one connection, that connection is locked for every ID. A correct password clears the count.</p>
+      <p class="muted">If a student or teacher is locked out, unlock them here instead of waiting. Locks end by themselves after 15 minutes.<strong>This action is to ensure the system security.</strong></p>
+    </section>
+
+    <section class="card" style="margin-top:1rem">
+      <div class="row-head">
+        <h2 style="margin:0">Locked right now</h2>
+        <div class="row-actions">
+          <button id="refreshBtn" type="button" class="secondary">🔄 Refresh</button>
+          <button id="unlockAllBtn" type="button" class="danger">🔓 Unlock all</button>
+        </div>
+      </div>
+      <p id="error" class="error"></p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Who</th><th>Locked for</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted"></p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/security.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcements</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+</head>
+<body>
+  <div class="topbar">
+    <nav id="nav"></nav>
+    <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
+  </div>
+  <main class="page">
+    <h1>📢 Announcements</h1>
+    <section class="card">
+      <h2>Post an announcement</h2>
+      <form id="annForm">
+        <label for="title">Title</label>
+        <input id="title" maxlength="100" required>
+        <label for="body">Message</label>
+        <textarea id="body" maxlength="1000" required></textarea>
+        <label for="audience">Who should see it?</label>
+        <select id="audience">
+          <option value="public">🌍 Everyone: shown on the welcome page (no login needed)</option>
+          <option value="applicants">📝 New applicants: shown on the welcome page and the application page</option>
+          <option value="all">👥 Teachers and students (after they log in)</option>
+          <option value="teachers">🍎 Teachers only</option>
+          <option value="students">🎓 Students only</option>
+        </select>
+        <button type="submit">Post</button>
+      </form>
+      <p id="message" class="success"></p>
+      <p id="error" class="error"></p>
+      <p class="muted">Notices for everyone and for new applicants can be read by anyone on the internet, so never put private information in them. Teachers and students also see the "Everyone" notices after they log in.</p>
+    </section>
+
+    <section class="card" style="margin-top:1rem">
+      <h2>Posted announcements</h2>
+      <div id="list"></div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/management.js"></script>
+  <script src="/js/announcements.js"></script>
+</body>
+</html>

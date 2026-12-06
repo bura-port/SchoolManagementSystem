@@ -1,0 +1,9 @@
+[hidden] { display: none !important; }
+
+.news-item { padding: .7rem 0 .7rem 1rem; border-left: 4px solid #db2777; margin-top: .9rem; }
+.news-item h3 { margin: 0; font-size: 1.1rem; color: #3730a3; }
+.news-date { display: block; font-size: .85rem; color: #6b7280; margin-top: .1rem; }
+.news-item p { margin: .35rem 0 0; white-space: pre-wrap; }
+.news-head { margin: 1.2rem 0 0; color: #be185d; font-size: 1.1rem; }
+.applicant-box { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 12px; background: #fdf2f8; border: 1px solid #fbcfe8; }
+.applicant-box .news-head { margin-top: 0; }
