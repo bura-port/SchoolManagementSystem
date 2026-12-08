@@ -31,7 +31,16 @@ const trustProxy = Number(process.env.TRUST_PROXY === undefined ? 1 : process.en
 app.set('trust proxy', Number.isFinite(trustProxy) ? trustProxy : 1);
 
 // Security and request parsing
-app.use(helmet());
+// "upgrade-insecure-requests" and HSTS make browsers fetch the CSS/JS over
+// https. If the site is opened over plain http (or through a proxy that
+// does not forward https), every stylesheet, script and API call then fails.
+app.use(helmet({
+  contentSecurityPolicy: {
+    useDefaults: true,
+    directives: { 'upgrade-insecure-requests': null }
+  },
+  strictTransportSecurity: false
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
