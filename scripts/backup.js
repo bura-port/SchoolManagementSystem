@@ -1,19 +1,10 @@
-const path = require('path');
-const fs = require('fs');
+const backups = require('../backend/services/backupService');
 const db = require('../backend/config/database');
 
-const folder = path.resolve(__dirname, '..', 'database', 'backups');
-fs.mkdirSync(folder, { recursive: true });
-
-const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
-const target = path.join(folder, 'school-' + stamp + '.db');
-
-db.backup(target)
-  .then(() => {
-    console.log('Backup saved: ' + target + ' (' + fs.statSync(target).size + ' bytes)');
-    db.close();
-  })
+backups.create('manual-')
+  .then(name => console.log('Backup saved: database/backups/' + name))
   .catch(err => {
     console.error('Backup failed:', err.message);
-    process.exit(1);
-  });
+    process.exitCode = 1;
+  })
+  .finally(() => db.close());

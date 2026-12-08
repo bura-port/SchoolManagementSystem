@@ -1,0 +1,37 @@
+/* ===== Student results: year picker + printable sheet ===== */
+.year-picker { margin-top: 1rem; }
+.year-picker select { max-width: 26rem; }
+.year-picker button { margin-top: .5rem; }
+
+.result-sheet {
+  background: #fff;
+  border: 1px solid #d9e0e6;
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin-top: 1rem;
+  color: #111;
+}
+.result-head { text-align: center; border-bottom: 3px double #333; padding-bottom: .6rem; margin-bottom: .8rem; }
+.result-head h2 { margin: 0; color: #111; }
+.result-head p { margin: .2rem 0 0; }
+
+.result-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .5rem 1.5rem; margin: .6rem 0 1rem; }
+.result-meta span { display: block; font-size: .8rem; color: #5d6b79; }
+.result-meta strong { font-size: 1.05rem; }
+
+.result-year-summary { margin: .4rem 0 1rem; padding: .6rem .8rem; background: #f1f5f9; border-radius: 6px; }
+
+.result-sem { margin-top: 1.1rem; }
+.result-sem h3 { margin: 0 0 .4rem; }
+.result-scroll { overflow-x: auto; }
+.result-sheet table { display: table !important; border-collapse: collapse; width: 100%; }
+.result-sheet th, .result-sheet td { border: 1px solid #888; padding: .3rem .6rem; text-align: left; }
+.result-sheet th { background: #f1f5f9; color: #111; }
+.result-foot { margin-top: 1rem; font-size: .85rem; color: #444; }
+
+@media print {
+  .result-sheet { border: 0; border-radius: 0; margin: 0; padding: 1rem 1.5rem; }
+  .result-scroll { overflow: visible !important; }
+  .result-sheet thead { display: table-header-group; }
+  .result-sheet tr, .result-sem { break-inside: avoid; }
+}

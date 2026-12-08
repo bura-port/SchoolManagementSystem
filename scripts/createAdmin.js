@@ -9,14 +9,31 @@ if (!loginId || !password || password.length < 8) {
   process.exit(1);
 }
 
-const exists = db.prepare('SELECT id FROM users WHERE login_id = ?').get(loginId);
-if (exists) {
-  console.log('That login ID already exists.');
-  process.exit(1);
-}
+(async () => {
+  try {
+    const exists = await db.get(
+      'SELECT id FROM users WHERE login_id = ?',
+      [loginId]
+    );
 
-const hash = bcrypt.hashSync(password, 10);
-db.prepare('INSERT INTO users (login_id, password_hash, role) VALUES (?, ?, ?)')
-  .run(loginId, hash, 'management');
+    if (exists) {
+      console.log('That login ID already exists.');
+      process.exitCode = 1;
+      return;
+    }
 
-console.log(`Management account "${loginId}" created.`);
+    const hash = await bcrypt.hash(password, 10);
+
+    await db.run(
+      'INSERT INTO users (login_id, password_hash, role) VALUES (?, ?, ?)',
+      [loginId, hash, 'management']
+    );
+
+    console.log(`Management account "${loginId}" created.`);
+  } catch (err) {
+    console.error('Failed:', err.message);
+    process.exitCode = 1;
+  } finally {
+    await db.close();
+  }
+})();

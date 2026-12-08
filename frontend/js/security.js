@@ -19,8 +19,10 @@ async function load() {
       btn.className = 'secondary';
       btn.textContent = '🔓 Unlock';
       btn.addEventListener('click', async () => {
-        await api('/api/management/security/unlock', { method: 'POST', body: { key: r.key } });
-        load();
+        try {
+          await api('/api/management/security/unlock', { method: 'POST', body: { key: r.key } });
+          load();
+        } catch (err) { error.textContent = err.message; }
       });
       action.append(btn);
       tr.append(who, left, action);
@@ -32,8 +34,10 @@ async function load() {
 document.getElementById('refreshBtn').addEventListener('click', load);
 document.getElementById('unlockAllBtn').addEventListener('click', async () => {
   if (!confirm('Unlock everyone?')) return;
-  await api('/api/management/security/unlock', { method: 'POST', body: { key: '*' } });
-  load();
+  try {
+    await api('/api/management/security/unlock', { method: 'POST', body: { key: '*' } });
+    load();
+  } catch (err) { error.textContent = err.message; }
 });
 
 load();

@@ -2,6 +2,7 @@ const router = require('express').Router();
 const multer = require('multer');
 const applications = require('../controllers/applications.controller');
 const announcements = require('../controllers/announcements.controller');
+const { clientIp } = require('../services/loginLimiter');
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -15,8 +16,14 @@ const upload = multer({
 // At most 5 applications per hour from one connection
 const hits = new Map();
 function limit(req, res, next) {
-  const ip = req.headers['cf-connecting-ip'] || req.ip;
+  const ip = clientIp(req);
   const now = Date.now();
+
+  // Forget addresses that have been quiet for an hour (keeps memory small).
+  for (const [key, times] of hits) {
+    if (!times.some(t => now - t < 60 * 60 * 1000)) hits.delete(key);
+  }
+
   const recent = (hits.get(ip) || []).filter(t => now - t < 60 * 60 * 1000);
   if (recent.length >= 5) {
     return res.status(429).json({ error: 'Too many applications from this connection. Please try again later.' });

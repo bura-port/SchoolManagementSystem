@@ -1,5 +1,25 @@
+
 const db = require('../config/database');
 
-exports.all = () => db.prepare('SELECT * FROM subjects ORDER BY name').all();
-exports.create = (name) => db.prepare('INSERT INTO subjects (name) VALUES (?)').run(name);
-exports.remove = (id) => db.prepare('DELETE FROM subjects WHERE id = ?').run(id);
+// Get all subjects.
+exports.all = async () => {
+  return await db.all(
+    'SELECT * FROM subjects ORDER BY name'
+  );
+};
+
+// Create a subject.
+exports.create = async (name) => {
+  return await db.run(
+    'INSERT INTO subjects (name) VALUES (?)',
+    [name]
+  );
+};
+
+// Delete a subject.
+exports.remove = async (id) => {
+  return await db.run(
+    'DELETE FROM subjects WHERE id = ?',
+    [id]
+  );
+};

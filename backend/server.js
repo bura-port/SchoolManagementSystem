@@ -1,63 +1,161 @@
 require('dotenv').config();
-const path = require('path');
+
+const initializeMoreSchema = require('./config/more-schema');
 const express = require('express');
 const helmet = require('helmet');
 const session = require('express-session');
-
-if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 20) {
-  console.error('Set a long SESSION_SECRET (at least 20 characters) in the .env file.');
-  process.exit(1);
-}
+const path = require('path');
 
 const db = require('./config/database');
 const backups = require('./services/backupService');
+const errorHandler = require('./middleware/errorHandler');
+
+// ---------- Refuse to start with a weak session secret ----------
+const secret = String(process.env.SESSION_SECRET || '');
+if (secret.length < 20 || /^change-this/i.test(secret)) {
+  console.error(
+    'Set your own long random SESSION_SECRET (at least 20 characters) in .env. ' +
+    'The example value from .env.example is not allowed.'
+  );
+  process.exit(1);
+}
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-// Behind the tunnel, the first proxy tells us whether the visitor used HTTPS
-app.set('trust proxy', 1);
+// Number of proxies in front of this server (tunnel / reverse proxy).
+// Express then works out the real client IP from X-Forwarded-For correctly.
+// Set TRUST_PROXY=0 if people connect straight to this server.
+const trustProxy = Number(process.env.TRUST_PROXY === undefined ? 1 : process.env.TRUST_PROXY);
+app.set('trust proxy', Number.isFinite(trustProxy) ? trustProxy : 1);
 
-// A restart ends every session, so every account is free again
-db.prepare('UPDATE users SET active_session_id = NULL').run();
-
+// Security and request parsing
 app.use(helmet());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Session configuration
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: 'auto', maxAge: 1000 * 60 * 60 * 2 }
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: 'auto',
+    maxAge: 1000 * 60 * 60 * 2
+  }
 }));
 
-// Students and teachers: the session must be the account's one active session
-function trackSession(req, res, next) {
-  const user = req.session.user;
-  if (!user || user.role === 'management') return next();
+// ---------- CSRF defence ----------
+// Browsers label every request with Sec-Fetch-Site. A change (POST, PATCH,
+// DELETE...) that comes from ANOTHER website is refused, even though the
+// person is logged in here.
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
-  const row = db.prepare('SELECT active_session_id, is_active FROM users WHERE id = ?').get(user.id);
-  if (!row || !row.is_active || row.active_session_id !== req.sessionID) {
-    return req.session.destroy(() => {
-      if (req.path.startsWith('/api/')) {
-        return res.status(401).json({ error: 'You were signed out. Please log in again.' });
-      }
-      res.redirect('/login.html');
+app.use('/api', (req, res, next) => {
+  if (!SAFE_METHODS.has(req.method) && req.get('sec-fetch-site') === 'cross-site') {
+    return res.status(403).json({ error: 'Cross-site requests are not allowed.' });
+  }
+  next();
+});
+
+// ---------- Session checks on every request ----------
+// - Students and teachers: one active device at a time.
+// - Management: the account must still exist and be active, so a
+//   deactivated or deleted admin loses access immediately.
+async function trackSession(req, res, next) {
+  try {
+    const user = req.session.user;
+
+    if (!user) {
+      return next();
+    }
+
+    const [rows] = await db.execute(
+      'SELECT active_session_id, is_active, role FROM users WHERE id = ?',
+      [user.id]
+    );
+
+    const row = rows[0];
+    const isManager = user.role === 'management';
+
+    const invalid =
+      !row ||
+      !row.is_active ||
+      row.role !== user.role ||
+      (!isManager && row.active_session_id !== req.sessionID);
+
+    if (invalid) {
+      return req.session.destroy(() => {
+        if (req.path.startsWith('/api/')) {
+          return res.status(401).json({
+            error: 'You were signed out. Please log in again.'
+          });
+        }
+
+        return res.redirect('/login.html');
+      });
+    }
+
+    if (!isManager) {
+      // Update last_seen at most once every 20 seconds
+      await db.execute(
+        `UPDATE users
+         SET last_seen = NOW()
+         WHERE id = ?
+         AND (
+           last_seen IS NULL
+           OR last_seen < DATE_SUB(NOW(), INTERVAL 20 SECOND)
+         )`,
+        [user.id]
+      );
+    }
+
+    next();
+
+  } catch (error) {
+    next(error);
+  }
+}
+
+app.use(trackSession);
+
+// ---------- Default password must be changed first ----------
+// The pages already redirect, but the API must refuse too; otherwise
+// someone could use the account without ever changing the default password.
+const OPEN_BEFORE_PASSWORD_CHANGE = ['/auth/', '/health', '/public/'];
+
+app.use('/api', (req, res, next) => {
+  const user = req.session && req.session.user;
+
+  if (
+    user &&
+    user.mustChange &&
+    !OPEN_BEFORE_PASSWORD_CHANGE.some(p => req.path.startsWith(p))
+  ) {
+    return res.status(403).json({
+      error: 'Please change your password first.',
+      redirect: '/pages/shared/change-password.html'
     });
   }
 
-  db.prepare(
-    "UPDATE users SET last_seen = datetime('now') WHERE id = ? AND (last_seen IS NULL OR last_seen < datetime('now', '-20 seconds'))"
-  ).run(user.id);
   next();
-}
-app.use(trackSession);
+});
 
+// Page access protection
 function pageGuard(role) {
   return (req, res, next) => {
     const user = req.session.user;
-    if (!user || (role && user.role !== role)) return res.redirect('/login.html');
-    if (role && user.mustChange) return res.redirect('/pages/shared/change-password.html');
+
+    if (!user || (role && user.role !== role)) {
+      return res.redirect('/login.html');
+    }
+
+    if (role && user.mustChange) {
+      return res.redirect('/pages/shared/change-password.html');
+    }
+
     next();
   };
 }
@@ -67,28 +165,65 @@ app.use('/pages/teacher', pageGuard('teacher'));
 app.use('/pages/student', pageGuard('student'));
 app.use('/pages/shared', pageGuard());
 
-// Public: the welcome page (/), the login page, the application form
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+// Serve frontend
+app.use(express.static(
+  path.join(__dirname, '..', 'frontend')
+));
 
+// Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+// API routes
 app.use('/api/public', require('./routes/public.routes'));
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/management', require('./routes/management.routes'));
 app.use('/api/student', require('./routes/student.routes'));
 app.use('/api/teacher', require('./routes/teacher.routes'));
-app.use('/api', require('./routes/features.routes'));
 
-// Any error inside a route ends up here instead of hanging
-app.use((err, req, res, next) => {
-  console.error('ERROR', req.method, req.url, err);
-  res.status(500).json({ error: 'Server error' });
-});
+// Start server only after database initialization
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-  backups.start();
-});
+async function startServer() {
+  try {
+    console.log('Connecting to MySQL...');
+
+    // Step 1: Reset active sessions
+    await db.execute(
+      'UPDATE users SET active_session_id = NULL'
+    );
+
+    console.log('MySQL connected successfully.');
+
+    // Step 2: Initialize additional database tables
+    await initializeMoreSchema();
+
+    console.log('Additional database schema initialized.');
+
+    // Step 3: Register feature routes
+    app.use('/api', require('./routes/features.routes'));
+
+    // Step 4: Unknown API paths and errors.
+    // These MUST come after every route, otherwise errors from the
+    // feature routes skip the handler and Express prints stack traces
+    // to the browser.
+    app.use('/api', (req, res) => {
+      res.status(404).json({ error: 'Not found' });
+    });
+
+    app.use(errorHandler);
+
+    // Step 5: Start Express
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+
+      backups.start();
+    });
+
+  } catch (error) {
+    console.error('SERVER STARTUP FAILED:', error);
+    process.exit(1);
+  }
+}
+
+startServer();

@@ -109,50 +109,210 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
 });
 
 // ---------- Results ----------
+// Flow: press "View my results" -> choose an academic year ->
+// the class and marks of THAT year are shown and can be printed.
 const show = (v) => (v === null || v === undefined ? '—' : v);
 
-function semesterCard(s) {
-  const card = document.createElement('section');
-  card.className = 'card';
-  card.style.marginTop = '1rem';
+const viewBtn = document.getElementById('viewResultsBtn');
+const panel = document.getElementById('resultsPanel');
+const yearSelect = document.getElementById('yearSelect');
+const yearHint = document.getElementById('yearHint');
+const printBtn = document.getElementById('printBtn');
+const printArea = document.getElementById('printArea');
 
-  const title = document.createElement('h2');
-  title.textContent = s.year + ' · ' + s.name;
-  card.append(title);
+let me = null;
+let yearsLoaded = false;
+let loadToken = 0; // ignores slow answers when the student changes the year quickly
 
-  const wrap = document.createElement('div');
-  wrap.style.overflowX = 'auto';
-  const table = document.createElement('table');
-  const head = document.createElement('tr');
-  ['Subject', 'Assignment', 'Mid-exam', 'Final exam', 'Total', 'Grade'].forEach(t => head.append(cell(t, 'th')));
-  table.append(head);
-  s.subjects.forEach(x => {
-    const tr = document.createElement('tr');
-    tr.append(cell(x.name), cell(show(x.assignment)), cell(show(x.mid)), cell(show(x.final)),
-      cell(x.total), cell(x.grade || 'pending'));
-    table.append(tr);
-  });
-  wrap.append(table);
-  card.append(wrap);
-
-  const summary = document.createElement('p');
-  const strong = document.createElement('strong');
-  strong.textContent = s.average === null
-    ? 'The total and grade appear when the assignment, mid-exam and final exam of a subject are all approved.'
-    : 'Semester average: ' + s.average + ' (Grade ' + s.grade + ')';
-  summary.append(strong);
-  card.append(summary);
-
-  if (s.rank) {
-    const rank = document.createElement('p');
-    rank.textContent = '🏅 Your rank in class this semester: ' + s.rank.position + ' of ' + s.rank.of;
-    card.append(rank);
-  }
-  return card;
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
 
+function metaItem(label, value) {
+  const box = document.createElement('div');
+  box.append(el('span', label), el('strong', value));
+  return box;
+}
+
+function clearSheet() {
+  loadToken++;
+  printArea.hidden = true;
+  printArea.replaceChildren();
+  printBtn.hidden = true;
+  error.textContent = '';
+}
+
+function semesterBlock(s) {
+  const block = document.createElement('section');
+  block.className = 'result-sem';
+  block.append(el('h3', s.name));
+
+  if (!s.subjects.length) {
+    block.append(el('p', 'No approved marks for this semester yet.', 'muted'));
+    return block;
+  }
+
+  const wrap = el('div', null, 'result-scroll');
+  const table = document.createElement('table');
+  const thead = document.createElement('thead');
+  const head = document.createElement('tr');
+  ['Subject', 'Assignment', 'Mid-exam', 'Final exam', 'Total', 'Grade']
+    .forEach(t => head.append(cell(t, 'th')));
+  thead.append(head);
+
+  const tbody = document.createElement('tbody');
+  s.subjects.forEach(x => {
+    const tr = document.createElement('tr');
+    tr.append(
+      cell(x.name),
+      cell(show(x.assignment)),
+      cell(show(x.mid)),
+      cell(show(x.final)),
+      cell(show(x.total)),
+      cell(x.grade || 'pending')
+    );
+    tbody.append(tr);
+  });
+  table.append(thead, tbody);
+  wrap.append(table);
+  block.append(wrap);
+
+  block.append(el('p', s.average === null
+    ? 'The total and grade appear when the assignment, mid-exam and final exam of a subject are all approved.'
+    : 'Semester average: ' + s.average + ' (Grade ' + s.grade + ')'));
+
+  return block;
+}
+
+// Builds the sheet for the chosen year. Everything shown (class, marks,
+// ranks) comes from the server for THAT year, never from the current year.
+function renderSheet(data) {
+  const sheet = el('section', null, 'result-sheet');
+
+  const head = el('div', null, 'result-head');
+  head.append(el('h2', 'Buraticho School'), el('p', 'Student Result Report'));
+  sheet.append(head);
+
+  const meta = el('div', null, 'result-meta');
+  const name = (data.student && data.student.full_name) || me.full_name;
+  const loginId = (data.student && data.student.login_id) || me.login_id;
+  meta.append(
+    metaItem('Student name', name),
+    metaItem('Student ID', loginId),
+    metaItem('Academic year', data.academic_year.name),
+    metaItem('Class in this year', data.class.name)
+  );
+  sheet.append(meta);
+
+  // The student's rank in the class for the selected year.
+  // - Both semesters complete: the year rank (with the year average).
+  // - Otherwise: the rank from the latest semester that has one, and the
+  //   line says which semester it comes from so it is not mistaken for a
+  //   full-year rank.
+  // - No rank exists for that year: nothing is shown.
+  const y = data.years && data.years[0];
+  let rankText = null;
+
+  if (y && y.rank) {
+    rankText = '🏆 ' +
+      (y.average !== null ? 'Year average: ' + y.average + ' · ' : '') +
+      'Rank in the class this year: ' + y.rank.position + ' of ' + y.rank.of;
+  } else {
+    const ranked = data.semesters.filter(s => s.rank);
+    const last = ranked[ranked.length - 1];
+
+    if (last) {
+      rankText = '🏅 Rank in the class this year: ' + last.rank.position +
+        ' of ' + last.rank.of + ' (' + last.name + ' results)';
+    }
+  }
+
+  if (rankText) {
+    sheet.append(el('p', rankText, 'result-year-summary'));
+  }
+
+  data.semesters.forEach(s => sheet.append(semesterBlock(s)));
+
+  sheet.append(el('p', 'Printed on ' + new Date().toLocaleDateString(), 'result-foot'));
+
+  printArea.replaceChildren(sheet);
+  printArea.hidden = false;
+
+  const hasMarks = data.semesters.some(s => s.subjects.length);
+  printBtn.hidden = !hasMarks;
+  yearHint.textContent = hasMarks
+    ? 'Showing the class and marks of ' + data.academic_year.name + '.'
+    : 'No marks have been approved for ' + data.academic_year.name + ' yet.';
+}
+
+async function loadResults(yearId) {
+  clearSheet();
+  const token = loadToken;
+  yearHint.textContent = 'Loading…';
+
+  try {
+    const data = await api('/api/student/results?yearId=' + encodeURIComponent(yearId));
+    if (token !== loadToken) return;
+    renderSheet(data);
+  } catch (err) {
+    if (token !== loadToken) return;
+    yearHint.textContent = '';
+    error.textContent = err.message;
+  }
+}
+
+async function loadYears() {
+  yearSelect.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Choose an academic year';
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  yearSelect.append(placeholder);
+
+  try {
+    const data = await api('/api/student/result-years');
+    data.years.forEach(y => {
+      const option = document.createElement('option');
+      option.value = y.id;
+      option.textContent = y.name + ' — ' + y.class_name;
+      yearSelect.append(option);
+    });
+
+    yearsLoaded = true;
+    yearSelect.disabled = !data.years.length;
+    yearHint.textContent = data.years.length
+      ? 'Choose an academic year to see your class and marks for that year.'
+      : 'You are not enrolled in any academic year yet.';
+  } catch (err) {
+    error.textContent = err.message;
+  }
+}
+
+yearSelect.addEventListener('change', () => {
+  if (yearSelect.value) loadResults(Number(yearSelect.value));
+});
+
+viewBtn.addEventListener('click', async () => {
+  const opening = panel.hidden;
+  panel.hidden = !opening;
+  viewBtn.setAttribute('aria-expanded', String(opening));
+
+  if (!opening) {
+    clearSheet();
+    yearSelect.selectedIndex = 0;
+    return;
+  }
+  if (!yearsLoaded) await loadYears();
+  yearSelect.focus();
+});
+
+printBtn.addEventListener('click', () => window.print());
+
 async function start() {
-  let me;
   try {
     me = await api('/api/student/me');
   } catch (err) {
@@ -161,33 +321,10 @@ async function start() {
   }
   document.getElementById('who').textContent = me.login_id;
   document.getElementById('studentName').textContent = me.full_name;
-  document.getElementById('studentInfo').textContent = 'Student ID: ' + me.login_id + ' · Class: ' + me.class_name;
+  document.getElementById('studentInfo').textContent =
+    'Student ID: ' + me.login_id + ' · Current class: ' + me.class_name;
 
   loadNextClass();
-
-  const box = document.getElementById('results');
-  try {
-    const data = await api('/api/student/results');
-    if (!data.semesters.length) {
-      box.textContent = 'No results have been published for you yet. Each mark appears here after management approves it.';
-      return;
-    }
-
-    data.years.forEach(y => {
-      const card = document.createElement('section');
-      card.className = 'card';
-      card.style.marginTop = '1rem';
-      const h = document.createElement('h2');
-      h.textContent = '🏆 Academic year ' + y.name;
-      const p = document.createElement('p');
-      p.textContent = 'Year average: ' + y.average + ' · Your rank in class: ' + y.rank.position + ' of ' + y.rank.of;
-      card.append(h, p);
-      box.append(card);
-    });
-
-    data.semesters.forEach(s => box.append(semesterCard(s)));
-  } catch (err) { error.textContent = err.message; }
 }
 
-document.getElementById('printBtn').addEventListener('click', () => window.print());
 start();

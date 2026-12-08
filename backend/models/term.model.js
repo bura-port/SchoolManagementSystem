@@ -1,41 +1,113 @@
+
 const db = require('../config/database');
 
-exports.years = () => db.prepare('SELECT * FROM academic_years ORDER BY name DESC').all();
+// Get all academic years
+exports.years = async () => {
+  return await db.all(`
+    SELECT *
+    FROM academic_years
+    ORDER BY name DESC
+  `);
+};
 
-exports.semesters = () => db.prepare(`
-  SELECT s.id, s.name, s.is_current, s.academic_year_id, y.name AS year_name
-  FROM semesters s
-  JOIN academic_years y ON y.id = s.academic_year_id
-  ORDER BY y.name DESC, s.name
-`).all();
+// Get all semesters
+exports.semesters = async () => {
+  return await db.all(`
+    SELECT
+      s.id,
+      s.name,
+      s.is_current,
+      s.academic_year_id,
+      y.name AS year_name
+    FROM semesters s
+    JOIN academic_years y
+      ON y.id = s.academic_year_id
+    ORDER BY y.name DESC, s.name
+  `);
+};
 
-exports.createYear = (name) =>
-  db.prepare('INSERT INTO academic_years (name) VALUES (?)').run(name);
+// Create an academic year
+exports.createYear = async (name) => {
+  return await db.run(
+    'INSERT INTO academic_years (name) VALUES (?)',
+    [name]
+  );
+};
 
-exports.createSemester = (yearId, name) =>
-  db.prepare('INSERT INTO semesters (academic_year_id, name) VALUES (?, ?)').run(yearId, name);
+// Create a semester
+exports.createSemester = async (yearId, name) => {
+  return await db.run(
+    'INSERT INTO semesters (academic_year_id, name) VALUES (?, ?)',
+    [yearId, name]
+  );
+};
 
-// Only one semester (and its year) can be current at a time.
-// Students without an academic year are placed in the first year that is started.
-exports.setCurrent = db.transaction((semesterId) => {
-  const sem = db.prepare('SELECT academic_year_id FROM semesters WHERE id = ?').get(semesterId);
-  if (!sem) return false;
-  const hadCurrentYear = db.prepare('SELECT 1 FROM academic_years WHERE is_current = 1').get();
+// Set one semester and its academic year as current
+exports.setCurrent = async (semesterId) => {
+  return await db.transaction(async (tx) => {
+    const sem = await tx.get(
+      'SELECT academic_year_id FROM semesters WHERE id = ?',
+      [semesterId]
+    );
 
-  db.prepare('UPDATE semesters SET is_current = 0').run();
-  db.prepare('UPDATE academic_years SET is_current = 0').run();
-  db.prepare('UPDATE semesters SET is_current = 1 WHERE id = ?').run(semesterId);
-  db.prepare('UPDATE academic_years SET is_current = 1 WHERE id = ?').run(sem.academic_year_id);
+    if (!sem) {
+      return false;
+    }
 
-  if (!hadCurrentYear) {
-    db.prepare('UPDATE students SET year_id = ? WHERE year_id IS NULL').run(sem.academic_year_id);
-    db.prepare(`
-      INSERT OR IGNORE INTO enrollments (student_id, academic_year_id, class_id)
-      SELECT user_id, year_id, class_id FROM students WHERE year_id = ?
-    `).run(sem.academic_year_id);
-  }
-  return true;
-});
+    const hadCurrentYear = await tx.get(
+      'SELECT 1 AS found FROM academic_years WHERE is_current = 1 LIMIT 1'
+    );
 
-exports.removeSemester = (id) => db.prepare('DELETE FROM semesters WHERE id = ?').run(id);
-exports.removeYear = (id) => db.prepare('DELETE FROM academic_years WHERE id = ?').run(id);
+    // Reset current semester and academic year
+    await tx.run('UPDATE semesters SET is_current = 0');
+    await tx.run('UPDATE academic_years SET is_current = 0');
+
+    // Set the selected semester and its academic year
+    await tx.run(
+      'UPDATE semesters SET is_current = 1 WHERE id = ?',
+      [semesterId]
+    );
+
+    await tx.run(
+      'UPDATE academic_years SET is_current = 1 WHERE id = ?',
+      [sem.academic_year_id]
+    );
+
+    // If this is the first academic year, assign students
+    // who do not yet have an academic year.
+    if (!hadCurrentYear) {
+      await tx.run(
+        'UPDATE students SET year_id = ? WHERE year_id IS NULL',
+        [sem.academic_year_id]
+      );
+
+      // MySQL equivalent of SQLite INSERT OR IGNORE.
+      // Requires a UNIQUE key preventing duplicate enrollments.
+      await tx.run(`
+        INSERT IGNORE INTO enrollments
+          (student_id, academic_year_id, class_id)
+        SELECT user_id, year_id, class_id
+        FROM students
+        WHERE year_id = ?
+      `, [sem.academic_year_id]);
+    }
+
+    return true;
+  });
+};
+
+// Delete a semester
+exports.removeSemester = async (id) => {
+  return await db.run(
+    'DELETE FROM semesters WHERE id = ?',
+    [id]
+  );
+};
+
+// Delete an academic year
+exports.removeYear = async (id) => {
+  return await db.run(
+    'DELETE FROM academic_years WHERE id = ?',
+    [id]
+  );
+};

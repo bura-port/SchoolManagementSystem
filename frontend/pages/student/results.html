@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/phase3.css">
+  <link rel="stylesheet" href="/css/student-results.css">
 </head>
 <body>
   <div class="topbar">
@@ -17,12 +18,28 @@
     <section class="card">
       <h1 id="studentName">My results</h1>
       <p class="muted" id="studentInfo"></p>
-      <button id="printBtn" class="no-print" style="width:auto">Print or save as PDF</button>
+      <button id="viewResultsBtn" class="no-print" type="button"
+              aria-expanded="false" aria-controls="resultsPanel" style="width:auto">
+        📊 View my results
+      </button>
     </section>
 
     <p id="regBanner" class="banner no-print" hidden></p>
-    <p id="error" class="error"></p>
-    <div id="results"></div>
+    <p id="error" class="error no-print"></p>
+
+    <div id="results">
+      <!-- Step 1: the student chooses an academic year -->
+      <section id="resultsPanel" class="card year-picker no-print" hidden>
+        <h2>My results</h2>
+        <label for="yearSelect">Select an academic year</label>
+        <select id="yearSelect"></select>
+        <p id="yearHint" class="muted"></p>
+        <button id="printBtn" type="button" style="width:auto" hidden>🖨 Print or save as PDF</button>
+      </section>
+
+      <!-- Step 2: the class and marks of THAT year appear here (and are printed) -->
+      <div id="printArea" hidden></div>
+    </div>
   </main>
 
   <button id="regFab" class="fab no-print" type="button" hidden><span class="fab-icon">🎓</span> Register for next class</button>
