@@ -6,6 +6,7 @@ const express = require('express');
 const helmet = require('helmet');
 const session = require('express-session');
 const path = require('path');
+const fs = require('fs');
 
 const db = require('./config/database');
 const backups = require('./services/backupService');
@@ -176,9 +177,11 @@ app.use('/pages/student', pageGuard('student'));
 app.use('/pages/shared', pageGuard());
 
 // Serve frontend
-app.use(express.static(
-  path.join(__dirname, '..', 'frontend')
-));
+const frontendDir = path.join(__dirname, '..', 'frontend');
+console.log('Frontend folder:', frontendDir);
+console.log('Folder exists:', fs.existsSync(frontendDir));
+console.log('style.css exists:', fs.existsSync(path.join(frontendDir, 'css', 'style.css')));
+app.use(express.static(frontendDir));
 
 // Health check
 app.get('/api/health', (req, res) => {
