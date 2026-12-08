@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const initializeMoreSchema = require('./config/more-schema');
+const initDb = require('./config/initDb');
 const express = require('express');
 const helmet = require('helmet');
 const session = require('express-session');
@@ -187,6 +188,9 @@ app.use('/api/teacher', require('./routes/teacher.routes'));
 async function startServer() {
   try {
     console.log('Connecting to MySQL...');
+
+    // Step 0: Create the base tables and the first admin if they are missing
+    await initDb();
 
     // Step 1: Reset active sessions
     await db.execute(
