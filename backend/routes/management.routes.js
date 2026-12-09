@@ -6,6 +6,7 @@ const promo = require('../controllers/promotion.controller');
 const dash = require('../controllers/dashboard.controller');
 const approval = require('../controllers/approval.controller');
 const reports = require('../controllers/reports.controller');
+const studentDocs = require('../controllers/studentDocs.controller');
 
 router.use(requireRole('management'));
 
@@ -55,5 +56,11 @@ router.get('/promotions/status', promo.status);
 router.post('/promotions/approve-all', promo.approveAll);
 router.post('/promotions/:id/approve', promo.approve);
 router.post('/promotions/:id/reject', promo.reject);
+
+
+// Stored past-year documents of students (grouped by year and class on the page)
+router.get('/student-files', studentDocs.managementList);
+router.get('/student-files/file/:id', studentDocs.managementFile);
+router.get('/student-files/student/:studentId', studentDocs.managementStudent);
 
 module.exports = router;

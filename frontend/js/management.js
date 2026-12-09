@@ -12,6 +12,7 @@ const MENU = [
   ['', 'Classes and subjects', '/pages/management/classes-subjects.html'],
   ['', 'Teachers', '/pages/management/teachers.html'],
   ['', 'Students', '/pages/management/students.html'],
+  ['', 'Student files', '/pages/management/student-files.html'],
   ['', 'Import', '/pages/management/import.html'],
   ['', 'Print lists', '/pages/management/print-lists.html'],
   ['', 'Assignments', '/pages/management/assignments.html'],

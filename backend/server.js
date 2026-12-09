@@ -230,7 +230,7 @@ async function startServer() {
     app.use(errorHandler);
 
     // Step 5: Start Express
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server running at http://localhost:${PORT}`);
 
       backups.start();

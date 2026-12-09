@@ -183,6 +183,30 @@ async function initializeMoreSchema() {
   await addForeignKey('timetable_slots', 'class_id', 'classes', 'id');
   await addForeignKey('timetable_slots', 'subject_id', 'subjects', 'id');
 
+  // 4b. STUDENT DOCUMENTS (past-year certificates and transcripts)
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS student_documents (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      student_id INT NOT NULL,
+      academic_year_id INT NULL,
+      class_id INT NULL,
+      kind VARCHAR(40) NOT NULL,
+      original_name VARCHAR(100) NOT NULL,
+      mime VARCHAR(50) NOT NULL,
+      size INT NOT NULL,
+      data LONGBLOB NOT NULL,
+      uploaded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_sd_student (student_id, kind),
+      KEY idx_sd_group (academic_year_id, class_id),
+      CONSTRAINT fk_sd_student FOREIGN KEY (student_id)
+        REFERENCES students(user_id) ON DELETE CASCADE,
+      CONSTRAINT fk_sd_year FOREIGN KEY (academic_year_id)
+        REFERENCES academic_years(id) ON DELETE SET NULL,
+      CONSTRAINT fk_sd_class FOREIGN KEY (class_id)
+        REFERENCES classes(id) ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
+
   // 5. VIEWS: make the two kinds of student number obvious.
   //    internal_id = users.id (e.g. 37), student_code = login ID (e.g. S001)
   try {
