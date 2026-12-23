@@ -144,11 +144,9 @@ async function resetPassword(userId, name) {
   btn.textContent = ' All students';
   right.prepend(btn);
 
-  const overlay = document.createElement('div');
+  const overlay = document.createElement('dialog');
   overlay.className = 'all-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-hidden', 'true');
+  overlay.setAttribute('aria-label', 'All students');
   overlay.innerHTML =
     '<button type="button" class="all-close" aria-label="Close">✕</button>' +
     '<div class="all-body"><h1>All students</h1>' +
@@ -217,10 +215,13 @@ async function resetPassword(userId, name) {
   }
 
   async function open() {
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
+    if (overlay.open) return;
     document.body.classList.add('no-scroll');
+    overlay.showModal();
+    overlay.scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
     searchInput.value = '';
+    summary.textContent = '';
     content.textContent = 'Loading...';
     try {
       rows = await api('/api/management/students/all');
@@ -228,20 +229,14 @@ async function resetPassword(userId, name) {
     } catch (err) {
       content.textContent = err.message;
     }
-    setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
-  }
-
-  function close() {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
-    btn.focus();
   }
 
   btn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  searchInput.addEventListener('input', render);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+  closeBtn.addEventListener('click', () => overlay.close());
+  // The browser fires "close" for the X button and for the Esc key
+  overlay.addEventListener('close', () => {
+    document.body.classList.remove('no-scroll');
+    btn.focus({ preventScroll: true });
   });
+  searchInput.addEventListener('input', render);
 })();
