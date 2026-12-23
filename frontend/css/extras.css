@@ -1,23 +1,28 @@
 body.no-scroll { overflow: hidden; }
 
 /* ===== "All students" button and full-screen window ===== */
-.topbar .all-btn { width: auto; margin: 0 .5rem 0 0; padding: .45rem 1rem; border-radius: 999px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+/* Space between All students, Password and Log out */
+body[data-portal] .topbar > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 1rem; }
+body[data-portal] .topbar .pw-link { margin: 0; }
+/* Computers: keep the buttons on one line and let the long menu wrap instead */
+@media (min-width: 961px) {
+  body[data-portal] .topbar { gap: 1.5rem; }
+  body[data-portal] .topbar nav { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  body[data-portal] .topbar > span { flex-shrink: 0; flex-wrap: nowrap; }
+}
+.topbar .all-btn { width: auto; margin: 0; padding: .45rem 1rem; border-radius: 999px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 
 .all-overlay {
-  position: fixed; inset: 0; z-index: 1000; overflow-y: auto; color: #fff;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow-y: auto; color: #fff;
   background:
     radial-gradient(circle at 15% 10%, rgba(124, 58, 237, .8), transparent 45%),
     radial-gradient(circle at 90% 90%, rgba(219, 39, 119, .6), transparent 50%),
     linear-gradient(160deg, #1e1b4b, #312e81);
-  visibility: hidden;
-  clip-path: circle(0 at calc(100% - 8rem) 2.2rem);
-  transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s;
 }
-.all-overlay.open {
-  visibility: visible;
-  clip-path: circle(150% at calc(100% - 8rem) 2.2rem);
-  transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s;
-}
+.all-overlay[open] { animation: allIn .3s ease both; }
+@keyframes allIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .all-overlay[open] { animation: none; } }
 .all-close {
   position: fixed; top: 1rem; right: 1rem; width: 2.8rem; height: 2.8rem; padding: 0; margin: 0;
   border-radius: 50%; font-size: 1.3rem; line-height: 1; display: flex; align-items: center; justify-content: center;
