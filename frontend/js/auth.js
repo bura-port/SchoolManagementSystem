@@ -2,8 +2,14 @@ async function logout() {
   try {
     await api('/api/auth/logout', { method: 'POST' });
   } catch (e) {}
-  location.href = '/';
+  location.replace('/');
 }
+
+// If the browser brings back a page from its memory (Back button), load it
+// again so the server can check whether you are still logged in.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && location.pathname.startsWith('/pages/')) location.reload();
+});
 
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
