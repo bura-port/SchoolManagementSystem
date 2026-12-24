@@ -154,6 +154,13 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+// Logged-in pages must never be saved by the browser, so that Back after
+// logout asks the server again (and gets sent to the login page).
+app.use('/pages', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 // Page access protection
 function pageGuard(role) {
   return (req, res, next) => {
