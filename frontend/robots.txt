@@ -3,4 +3,4 @@ Disallow: /pages/
 Disallow: /api/
 Allow: /api/public/
 
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https:///sitemap.xmcanon.app.aletcloud.coml
