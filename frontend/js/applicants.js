@@ -105,3 +105,31 @@ async function load() {
 
 searchBox.addEventListener('input', render);
 load();
+// ---------- Open or close new applicant registration ----------
+const applyState = document.getElementById('applyState');
+const applyToggle = document.getElementById('applyToggle');
+let applyOpen = true;
+
+function showApplyState(open) {
+  applyOpen = open;
+  applyState.textContent = open ? 'OPEN' : 'CLOSED';
+  applyToggle.textContent = open ? 'Close registration' : 'Open registration';
+  applyToggle.disabled = false;
+}
+
+applyToggle.addEventListener('click', async () => {
+  if (!confirm(applyOpen ? 'Close registration for new applicants?' : 'Open registration for new applicants?')) return;
+  applyToggle.disabled = true;
+  error.textContent = '';
+  try {
+    const data = await api('/api/management/apply-status', { method: 'PUT', body: { open: !applyOpen } });
+    showApplyState(data.open);
+  } catch (err) {
+    error.textContent = err.message;
+    applyToggle.disabled = false;
+  }
+});
+
+api('/api/management/apply-status')
+  .then(data => showApplyState(data.open))
+  .catch(err => { error.textContent = err.message; });
