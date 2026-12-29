@@ -6,6 +6,7 @@
   <title>Management Dashboard</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
   <div class="topbar">
@@ -13,43 +14,66 @@
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
   <main class="page dash">
-    <h1 class="slow" style="--i:0">Welcome, management</h1>
-    <h2 class="muted slow" style="--i:0">This is your office!                   what are you planing?</h2>
-    <h2 class ="muted slow" style="--i:0"> control all in one cental system </h2>
+    <section class="hero slow" style="--i:0">
+      <h1>Welcome, management</h1>
+      <p>This is your office! What are you planning? Control it all in one central system.</p>
+      <span class="hero-badge" id="yearBadge"></span>
+    </section>
 
     <div class="stats">
       <div class="card stat slow" style="--i:1">
+        <span class="ico" aria-hidden="true">🎓</span>
         <span class="stat-num" id="statStudents">0</span>
         <strong>Students</strong>
         <span class="muted" id="subStudents"></span>
       </div>
       <div class="card stat slow" style="--i:2">
+        <span class="ico" aria-hidden="true">👩‍🏫</span>
         <span class="stat-num" id="statTeachers">0</span>
         <strong>Teachers</strong>
         <span class="muted" id="subTeachers"></span>
       </div>
       <div class="card stat slow" style="--i:3">
+        <span class="ico" aria-hidden="true">🏫</span>
         <span class="stat-num" id="statClasses">0</span>
         <strong>Classes</strong>
         <span class="muted" id="subClasses"></span>
       </div>
       <div class="card stat slow" style="--i:4">
+        <span class="ico" aria-hidden="true">📚</span>
         <span class="stat-num" id="statSubjects">0</span>
         <strong>Subjects</strong>
         <span class="muted" id="subSubjects"></span>
       </div>
       <div class="card stat slow" style="--i:5">
+        <span class="ico" aria-hidden="true">📨</span>
         <span class="stat-num" id="statRequests">0</span>
         <strong>Class requests</strong>
         <span class="muted" id="subRequests"></span>
       </div>
     </div>
 
-    <section class="card slow" style="margin-top:1rem; --i:6">
-      <h2>Students per class</h2>
-      <div id="classBars"></div>
-    </section>
-
+    <div class="dash-grid">
+      <section class="card slow" style="--i:6">
+        <h2>Students per class</h2>
+        <div id="classBars"></div>
+      </section>
+      <section class="card slow" style="--i:7">
+        <h2>Active accounts</h2>
+        <div class="donut" id="donut"><strong id="donutText">0%</strong></div>
+        <p class="center" id="donutNote"></p>
+        <p class="center muted" id="teacherNote"></p>
+      </section>
+      <section class="card slow" style="--i:8">
+        <h2>Needs your attention</h2>
+        <a class="todo" href="/pages/management/promotions.html"><span>Class requests to approve</span><b id="todoRequests">-</b></a>
+        <a class="todo" href="/pages/management/applicants.html"><span>New applicants to review</span><b id="todoApplicants">-</b></a>
+      </section>
+      <section class="card slow" style="--i:9">
+        <h2>Quick facts</h2>
+        <div id="facts"></div>
+      </section>
+    </div>
   </main>
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
