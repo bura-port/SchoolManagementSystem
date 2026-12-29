@@ -72,6 +72,21 @@ router.put('/management/apply-status', manager, async (req, res, next) => {
     res.json({ open });
   } catch (err) { next(err); }
 });
+const applicationStatus = require('../services/applicationStatus');
+
+router.put('/management/applications/:id/status', manager, async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const status = req.body && req.body.status;
+    if (!Number.isSafeInteger(id) || id <= 0 || !applicationStatus.STATUSES.includes(status)) {
+      return res.status(400).json({ error: 'Invalid application or status.' });
+    }
+    if (!(await applicationStatus.setStatus(id, status))) {
+      return res.status(404).json({ error: 'Application not found' });
+    }
+    res.json({ ok: true });
+  } catch (err) { next(err); }
+});
 // ==========================================
 // BACKUPS
 // ==========================================
