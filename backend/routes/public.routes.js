@@ -54,13 +54,13 @@ function uploadMessage(err) {
   if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
     return 'Too many files. Upload one file for each certificate and up to 4 for the transcript.';
   }
-  return 'The upload could not be read. Please try again.';
+  return 'The upload applySwitch.jscould not be read. Please try again.';
 }
 
 // Public notices for the welcome page and the application page
 router.get('/announcements', announcements.publicList);
 
-router.post('/apply', limit, (req, res, next) => {
+router.post('/apply', whenOpen, limit, (req, res, next) => {
   upload(req, res, (err) => {
     if (err) return res.status(400).json({ error: uploadMessage(err) });
     next();
