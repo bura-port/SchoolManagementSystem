@@ -48,7 +48,28 @@ async function whenOpen(req, res, next) {
     res.status(403).json({ error: 'Registration for new applicants is closed.' });
   } catch (err) { next(err); }
 }
+const applicationStatus = require('../services/applicationStatus');
 
+// At most 20 status checks per 15 minutes from one connection
+const trackHits = new Map();
+router.post('/track', async (req, res, next) => {
+  try {
+    const now = Date.now();
+    const ip = clientIp(req);
+    const recent = (trackHits.get(ip) || []).filter(t => now - t < 15 * 60 * 1000);
+    if (recent.length >= 20) {
+      return res.status(429).json({ error: 'Too many checks. Please try again later.' });
+    }
+    trackHits.set(ip, [...recent, now]);
+
+    const found = await applicationStatus.track(req.body && req.body.reference, req.body && req.body.phone);
+    if (!found) {
+      return res.status(404).json({ error: 'No application matches this reference and phone number.' });
+    }
+    res.set('Cache-Control', 'no-store');
+    res.json(found);
+  } catch (err) { next(err); }
+});
 function uploadMessage(err) {
   if (err.code === 'LIMIT_FILE_SIZE') return 'Each file must be 5 MB or smaller.';
   if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
