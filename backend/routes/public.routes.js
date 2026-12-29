@@ -32,6 +32,22 @@ function limit(req, res, next) {
   hits.set(ip, recent);
   next();
 }
+const applySwitch = require('../services/applySwitch');
+
+router.get('/apply/status', async (req, res, next) => {
+  try {
+    res.set('Cache-Control', 'no-store');
+    res.json({ open: await applySwitch.isOpen() });
+  } catch (err) { next(err); }
+});
+
+// Refuse applications while registration is closed
+async function whenOpen(req, res, next) {
+  try {
+    if (await applySwitch.isOpen()) return next();
+    res.status(403).json({ error: 'Registration for new applicants is closed.' });
+  } catch (err) { next(err); }
+}
 
 function uploadMessage(err) {
   if (err.code === 'LIMIT_FILE_SIZE') return 'Each file must be 5 MB or smaller.';
