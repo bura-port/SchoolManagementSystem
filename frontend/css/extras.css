@@ -58,23 +58,23 @@ body[data-portal] .topbar .pw-link { margin: 0; }
 /* ===== Marks table (teacher) ===== */
 td.total { white-space: nowrap; font-weight: 600; }
 td.total.over { color: #b3261e; }
-
-/* ===== Admin menu arranged as a table ===== */
-@media (min-width: 961px) {
-  body[data-portal="management"] .topbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
+/* ===== Admin menu as a grouped sidebar ===== */
+.nav-group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #a5b4fc; }
+@media screen and (min-width: 961px) {
+  body[data-portal="management"] { padding-left: 230px; }
+  body[data-portal="management"] .topbar { justify-content: flex-end; }
   body[data-portal="management"] .topbar nav {
-    order: 2; flex: 0 0 100%; display: grid; grid-template-columns: repeat(5, 1fr);
-    gap: 1px; background: rgba(255, 255, 255, .3); border: 1px solid rgba(255, 255, 255, .3);
+    position: fixed; top: 0; bottom: 0; left: 0; width: 230px; box-sizing: border-box; z-index: 20;
+    display: flex; flex-direction: column; flex-wrap: nowrap; gap: 2px; overflow-y: auto;
+    padding: 1rem .7rem; background: #1e1b4b;
   }
-  body[data-portal="management"] .topbar nav a {
-    display: flex; align-items: center; margin: 0; padding: .55rem .8rem; border-radius: 0; background-color: #312e81;
-  }
-  body[data-portal="management"] .topbar nav a:hover { background-color: #4f46e5; }
-  body[data-portal="management"] .topbar nav a.active { background-color: #db2777; color: #fff; }
-  /* Fill the last empty cell */
-  body[data-portal="management"] .topbar nav::after { content: ""; background: #312e81; }
+  body[data-portal="management"] .topbar nav a { flex: none; margin: 0; padding: .45rem .8rem; border-radius: 8px; color: #e0e7ff; }
+  body[data-portal="management"] .topbar nav a:hover { background: rgba(255, 255, 255, .1); }
+  body[data-portal="management"] .topbar nav a.active { background: #4f46e5; color: #fff; }
+  .topbar .nav-group { flex: none; padding: .9rem .8rem .25rem; }
 }
-/* Phones and tablets: two columns when the menu is opened */
+/* Phones and tablets: two columns under each heading when the menu is opened */
 @media (max-width: 960px) {
   body[data-portal="management"] .topbar.nav-open nav { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; }
+  .topbar .nav-group { grid-column: 1 / -1; padding-top: .5rem; }
 }
