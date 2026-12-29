@@ -1,0 +1,41 @@
+/* Navy, gold and cream. Loaded after landing.css. */
+body.landing { background: #faf6ec; }
+.l-top { background: #0f2347; }
+.l-brand { color: #f4c95d; }
+.l-nav a, .l-nav .hr-btn { background: transparent; color: #fff; border-color: rgba(244, 201, 93, .6); }
+.l-nav a:hover, .l-nav .hr-btn:hover { background: #f4c95d; color: #0f2347; }
+
+/* Put a school photo at frontend/images/campus.jpg to show it here */
+.l-hero {
+  padding: clamp(4rem, 14vh, 8rem) 1rem 7rem; animation: none;
+  background: linear-gradient(rgba(15, 35, 71, .78), rgba(15, 35, 71, .82)),
+    url('/images/campus.jpg') center / cover, #0f2347;
+}
+.kicker { color: #f4c95d; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 .8rem; }
+.l-hero h1, .l-credit { font-family: Georgia, "Times New Roman", serif; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
+.actions a { padding: .8rem 1.6rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.gold { background: #f4c95d; color: #0f2347; }
+.ghost { border: 2px solid #fff; color: #fff; }
+
+.l-main { max-width: 1100px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); background: #fff; border-radius: 14px; border-bottom: 4px solid #f4c95d; box-shadow: 0 12px 30px rgba(15, 35, 71, .15); margin-bottom: 1.5rem; }
+.facts div { text-align: center; padding: 1.3rem; }
+.facts strong { display: block; font: 700 1.6rem Georgia, serif; color: #0f2347; }
+.facts span { color: #6b7280; }
+.l-card { box-shadow: 0 6px 20px rgba(15, 35, 71, .08); margin-bottom: 1.5rem; animation: rise .8s both; }
+.l-card h2 { color: #0f2347; border-left: 5px solid #f4c95d; padding-left: .7rem; margin-bottom: 1rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 1.5rem; }
+.goals { padding-left: 1.2rem; line-height: 1.9; margin: 0; }
+.goals li::marker { color: #c9971c; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips span { background: #0f2347; color: #fff; padding: .5rem 1rem; border-radius: 999px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.steps li { counter-increment: s; background: #faf6ec; border-radius: 12px; padding: 1.1rem; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #f4c95d; color: #0f2347; font-weight: 800; margin-bottom: .6rem; }
+.steps a { color: #1d4ed8; }
+
+.l-foot { background: #0f2347; color: #fff; }
+.l-credit { color: #f4c95d; font-size: 1.2rem; }
+#aboutBtn { background: none; border: 0; color: #f4c95d; text-decoration: underline; font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .l-card { animation: none; } }
