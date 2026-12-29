@@ -80,6 +80,7 @@ function card(a) {
     field('Applied on', String(a.created_at).slice(0, 16) + ' (UTC)')
   );
   section.append(kv);
+    section.append(statusRow(a));
 
   a.files.forEach(f => {
     const row = el('div', undefined, 'file-row');
