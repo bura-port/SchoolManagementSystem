@@ -57,7 +57,21 @@ router.delete(
   manager,
   apps.remove
 );
+const applySwitch = require('../services/applySwitch');
 
+router.get('/management/apply-status', manager, async (req, res, next) => {
+  try {
+    res.json({ open: await applySwitch.isOpen() });
+  } catch (err) { next(err); }
+});
+
+router.put('/management/apply-status', manager, async (req, res, next) => {
+  try {
+    const open = req.body && req.body.open === true;
+    await applySwitch.setOpen(open);
+    res.json({ open });
+  } catch (err) { next(err); }
+});
 // ==========================================
 // BACKUPS
 // ==========================================
