@@ -31,7 +31,26 @@ function field(label, value) {
   box.append(el('span', label), el('strong', value || '—'));
   return box;
 }
-
+function statusRow(a) {
+  const names = { pending: 'Pending', accepted: 'Accepted', registered: 'Registered', rejected: 'Not accepted' };
+  const row = el('div', undefined, 'file-row');
+  row.append(el('strong', 'Status: ' + names[a.status || 'pending']));
+  ['accepted', 'registered', 'rejected', 'pending'].forEach(status => {
+    if (status === (a.status || 'pending')) return;
+    const button = el('button', 'Mark ' + names[status]);
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      if (!confirm('Mark ' + a.full_name + ' as ' + names[status] + '?')) return;
+      error.textContent = '';
+      try {
+        await api('/api/management/applications/' + a.id + '/status', { method: 'PUT', body: { status } });
+        load();
+      } catch (err) { error.textContent = err.message; }
+    });
+    row.append(button);
+  });
+  return row;
+}
 function card(a) {
   const section = el('section', undefined, 'card app-card');
 
