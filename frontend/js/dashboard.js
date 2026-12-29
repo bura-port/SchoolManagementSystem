@@ -67,6 +67,41 @@ async function start() {
   animateStat('statSubjects', 'subSubjects', s.subjects, s.assignments + ' teaching assignments', 3);
   animateStat('statRequests', 'subRequests', pending, 'waiting for approval', 4);
 
+  const percent = s.students.total ? Math.round((s.students.active / s.students.total) * 100) : 0;
+  document.getElementById('donut').style.setProperty('--p', percent);
+  document.getElementById('donutText').textContent = percent + '%';
+  document.getElementById('donutNote').textContent =
+    s.students.active + ' active · ' + (s.students.total - s.students.active) + ' inactive students';
+  document.getElementById('teacherNote').textContent =
+    s.teachers.active + ' of ' + s.teachers.total + ' teachers active';
+
+  document.getElementById('todoRequests').textContent = pending;
+  api('/api/management/applications')
+    .then(apps => {
+      document.getElementById('todoApplicants').textContent =
+        apps.filter(a => !a.status || a.status === 'pending').length;
+    })
+    .catch(() => {});
+
+  const bySize = [...s.perClass].sort((a, b) => b.count - a.count);
+  const describe = c => (c ? c.name + ' (' + c.count + ')' : '-');
+  const facts = [
+    ['Average students per class', average],
+    ['Students per teacher', s.teachers.active ? Math.round(s.students.active / s.teachers.active) : '-'],
+    ['Largest class', describe(bySize[0])],
+    ['Smallest class', describe(bySize[bySize.length - 1])]
+  ];
+  document.getElementById('facts').replaceChildren(...facts.map(([label, value]) => {
+    const row = document.createElement('div');
+    row.className = 'fact';
+    const name = document.createElement('span');
+    name.textContent = label;
+    const number = document.createElement('strong');
+    number.textContent = value;
+    row.append(name, number);
+    return row;
+  }));
+
   const box = document.getElementById('classBars');
   if (!box) return;
   box.replaceChildren();
@@ -89,6 +124,7 @@ async function start() {
     track.append(bar);
     const num = document.createElement('strong');
     num.textContent = c.count;
+    row.title = c.name + ': ' + c.count + ' of ' + s.students.total + ' students';
     row.append(name, track, num);
     box.append(row);
     bars.push([bar, (c.count / max) * 100]);
