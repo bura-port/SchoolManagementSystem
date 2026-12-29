@@ -43,7 +43,26 @@ if (nav) {
     nav.append(a);
   });
 }
-
+// ---------- Group the menu links under headings ----------
+if (nav) {
+  const GROUPS = [
+    ['People', ['Teachers', 'Students', 'Student files', 'Import', 'New applicants']],
+    ['Teaching', ['Classes and subjects', 'Assignments', 'Academic terms', 'Timetable', 'Attendance']],
+    ['Results', ['Marks approval', 'Reports', 'Rank', 'Class requests', 'Print lists']],
+    ['System', ['Announcements', 'Backups', 'Security']]
+  ];
+  const links = [...nav.querySelectorAll('a')];
+  GROUPS.forEach(([title, labels]) => {
+    const heading = document.createElement('span');
+    heading.className = 'nav-group';
+    heading.textContent = title;
+    nav.append(heading);
+    labels.forEach(label => {
+      const link = links.find(a => a.textContent === label);
+      if (link) nav.append(link);
+    });
+  });
+}
 api('/api/auth/me').then(user => {
   if (user.role !== 'management') { location.href = '/login.html'; return; }
   const who = document.getElementById('who');
