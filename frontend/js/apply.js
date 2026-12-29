@@ -46,3 +46,12 @@ form.addEventListener('submit', async (e) => {
     submitBtn.textContent = 'Send application';
   }
 });
+// Hide the form when management has closed registration
+fetch('/api/public/apply/status', { cache: 'no-store' })
+  .then(res => res.json())
+  .then(data => {
+    if (data.open !== false) return;
+    document.getElementById('formCard').hidden = true;
+    document.getElementById('closedCard').hidden = false;
+  })
+  .catch(() => {});
