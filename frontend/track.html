@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check my application · Buraticho School</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/features.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header class="apply-top">
+    <strong>🏫 Buraticho School</strong>
+    <a href="/">← Home</a>
+  </header>
+  <main class="apply-wrap">
+    <section class="card">
+      <h1>Check my application</h1>
+      <form id="trackForm">
+        <label for="reference">Reference number</label>
+        <input id="reference" placeholder="APP-00001" maxlength="20" required>
+        <label for="phone">Phone number you applied with</label>
+        <input id="phone" type="tel" maxlength="20" required>
+        <button type="submit">Check</button>
+      </form>
+      <p id="error" class="error"></p>
+      <h2 id="result"></h2>
+    </section>
+  </main>
+  <script src="/js/track.js"></script>
+</body>
+</html>
