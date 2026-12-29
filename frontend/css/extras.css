@@ -58,3 +58,23 @@ body[data-portal] .topbar .pw-link { margin: 0; }
 /* ===== Marks table (teacher) ===== */
 td.total { white-space: nowrap; font-weight: 600; }
 td.total.over { color: #b3261e; }
+
+/* ===== Admin menu arranged as a table ===== */
+@media (min-width: 961px) {
+  body[data-portal="management"] .topbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
+  body[data-portal="management"] .topbar nav {
+    order: 2; flex: 0 0 100%; display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: rgba(255, 255, 255, .3); border: 1px solid rgba(255, 255, 255, .3);
+  }
+  body[data-portal="management"] .topbar nav a {
+    display: flex; align-items: center; margin: 0; padding: .55rem .8rem; border-radius: 0; background-color: #312e81;
+  }
+  body[data-portal="management"] .topbar nav a:hover { background-color: #4f46e5; }
+  body[data-portal="management"] .topbar nav a.active { background-color: #db2777; color: #fff; }
+  /* Fill the last empty cell */
+  body[data-portal="management"] .topbar nav::after { content: ""; background: #312e81; }
+}
+/* Phones and tablets: two columns when the menu is opened */
+@media (max-width: 960px) {
+  body[data-portal="management"] .topbar.nav-open nav { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; }
+}
