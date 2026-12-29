@@ -59,7 +59,7 @@ async function start() {
   const average = s.classes ? Math.round((s.students.total / s.classes) * 10) / 10 : 0;
 
   const badge = document.getElementById('yearBadge');
-  if (badge) badge.textContent = s.year ? '📅 Academic year ' + s.year : '📅 No academic year started yet';
+   if (badge) badge.textContent = s.year ? 'Academic year ' + s.year : 'No academic year started yet';
 
   animateStat('statStudents', 'subStudents', s.students.total, s.students.active + ' active this year', 0);
   animateStat('statTeachers', 'subTeachers', s.teachers.total, s.teachers.active + ' active', 1);
