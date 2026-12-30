@@ -230,7 +230,16 @@ async function startServer() {
     console.log('Connecting to MySQL...');
 
     // Step 0: Create the base tables and the first admin if they are missing
-    await initDb();
+        for (let attempt = 1; ; attempt++) {
+      try {
+        await initDb();
+        break;
+      } catch (error) {
+        if (error.code !== 'ER_CON_COUNT_ERROR' || attempt >= 10) throw error;
+        console.log('Database is busy, trying again in 10 seconds...');
+        await new Promise(resolve => setTimeout(resolve, 10000));
+      }
+    }
 
     // Step 1: Reset active sessions
     await db.execute(
@@ -271,3 +280,6 @@ async function startServer() {
 }
 
 startServer();
+process.on('SIGTERM', () => {
+  db.close().finally(() => process.exit(0));
+});
