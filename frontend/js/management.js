@@ -280,4 +280,6 @@ async function resetPassword(userId, name) {
   list.addEventListener('click', () => { menu.open = false; });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
-})();
+})(); 
+// The menu and buttons are ready: show the page
+document.body.classList.remove('booting');
