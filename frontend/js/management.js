@@ -282,5 +282,10 @@ async function resetPassword(userId, name) {
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
 })(); 
+// ---------- Keep the sidebar scrolled where you left it ----------
+if (nav) {
+  nav.scrollTop = Number(sessionStorage.getItem('menuScroll')) || 0;
+  nav.addEventListener('scroll', () => sessionStorage.setItem('menuScroll', nav.scrollTop));
+}
 // The menu and buttons are ready: show the page
 document.body.classList.remove('booting');
