@@ -38,4 +38,22 @@ body.landing { background: #faf6ec; }
 .l-foot { background: #0f2347; color: #fff; }
 .l-credit { color: #f4c95d; font-size: 1.2rem; }
 #aboutBtn { background: none; border: 0; color: #f4c95d; text-decoration: underline; font: inherit; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .l-card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .l-card { animation: none; } }  
+/* Full width and full-screen welcome area */
+.l-main { width: 100%; max-width: none; padding-inline: clamp(.8rem, 3vw, 3rem); }
+.l-hero {
+  min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 3rem 1rem 6rem;
+}
+
+/* Logo at the left of the top bar */
+.l-brand { display: flex; align-items: center; gap: .7rem; }
+.logo { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #f4c95d; color: #0f2347; font-size: 1rem; }
+.logo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url('/images/logo.png') center / cover; }
+
+/* Phones: shorter welcome area */
+@media (max-width: 700px) {
+  .l-hero { min-height: 70vh; min-height: 70svh; }
+  .logo { width: 40px; height: 40px; }
+}
