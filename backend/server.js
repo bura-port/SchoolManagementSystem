@@ -182,6 +182,27 @@ app.use('/pages/management', pageGuard('management'));
 app.use('/pages/teacher', pageGuard('teacher'));
 app.use('/pages/student', pageGuard('student'));
 app.use('/pages/shared', pageGuard());
+// Put the styles into every management page BEFORE the browser draws it,
+// so the old layout never flashes while loading.
+const MANAGEMENT_HEAD = ['theme', 'extras', 'features', 'responsive']
+  .map(name => '<link rel="stylesheet" href="/css/' + name + '.css">')
+  .join('') +
+  '<style>body.booting{visibility:hidden;animation:reveal 0s 8s forwards}' +
+  '@keyframes reveal{to{visibility:visible}}</style>';
+
+app.use('/pages/management', (req, res, next) => {
+  if (!req.path.endsWith('.html')) return next();
+  const file = path.join(__dirname, '..', 'frontend', 'pages', 'management', path.basename(req.path));
+  fs.readFile(file, 'utf8', (err, html) => {
+    if (err) return next();
+    let page = html.replace('</head>', MANAGEMENT_HEAD + '</head>');
+    // Hide until ready, only on pages whose script will show them again
+    if (html.includes('/js/management.js')) {
+      page = page.replace('<body>', '<body class="booting" data-portal="management">');
+    }
+    res.type('html').send(page);
+  });
+});
 
 // Serve frontend
 const frontendDir = path.join(__dirname, '..', 'frontend');
