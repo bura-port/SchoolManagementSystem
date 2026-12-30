@@ -259,3 +259,25 @@ async function resetPassword(userId, name) {
   });
   searchInput.addEventListener('input', render);
 })();
+// ---------- One "Account" button: All students, Password, Log out ----------
+(function accountMenu() {
+  const right = document.querySelector('.topbar > span');
+  if (!right) return;
+  const items = right.querySelectorAll('.all-btn, .pw-link, #logoutBtn');
+  if (!items.length) return;
+
+  const menu = document.createElement('details');
+  menu.className = 'account';
+  const button = document.createElement('summary');
+  button.textContent = 'Account ▾';
+  const list = document.createElement('div');
+  list.className = 'account-menu';
+  list.append(...items);
+  menu.append(button, list);
+  right.append(menu);
+
+  // Close after choosing, clicking outside or pressing Esc
+  list.addEventListener('click', () => { menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+})();
