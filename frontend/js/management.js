@@ -1,6 +1,7 @@
 // Colour theme for the management portal
 document.body.dataset.portal = 'management';
 ['/css/theme.css', '/css/extras.css'].forEach(href => {
+    if (document.querySelector('link[href="' + href + '"]')) return; // already there
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = href;
