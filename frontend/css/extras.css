@@ -78,3 +78,11 @@ td.total.over { color: #b3261e; }
   body[data-portal="management"] .topbar.nav-open nav { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; }
   .topbar .nav-group { grid-column: 1 / -1; padding-top: .5rem; }
 }
+/* ===== "Account" menu at the top right ===== */
+.account { position: relative; }
+.account summary { list-style: none; cursor: pointer; padding: .5rem 1.1rem; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; color: #fff; font-weight: 700; white-space: nowrap; }
+.account summary::-webkit-details-marker { display: none; }
+.account-menu { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 40; min-width: 190px; display: flex; flex-direction: column; padding: .4rem; background: #fff; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+body[data-portal] .topbar .account-menu > * { display: block; width: 100%; box-sizing: border-box; margin: 0; padding: .65rem .9rem; border: 0; border-radius: 8px; background: transparent; color: #1f2937; font: inherit; font-weight: 600; text-align: left; text-decoration: none; }
+body[data-portal] .topbar .account-menu > *:hover { background: #eef2ff; color: #3730a3; }
+body[data-portal] .topbar .account-menu > #logoutBtn { color: #b91c1c; border-top: 1px solid #e5e7eb; border-radius: 0 0 8px 8px; }
