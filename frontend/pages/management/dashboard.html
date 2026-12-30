@@ -7,15 +7,24 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/extras.css">
+  <link rel="stylesheet" href="/css/features.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    /* Hidden until the menu is built. Shows anyway after 8 seconds. */
+    body.booting { visibility: hidden; animation: reveal 0s 8s forwards; }
+    @keyframes reveal { to { visibility: visible; } }
+  </style>
 </head>
-<body>
+<body class="booting" data-portal="management">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
   <main class="page dash">
     <section class="hero slow" style="--i:0">
-           <h1>Welcome, management</h1>
+      <h1>Welcome, management</h1>
       <p>Every record you keep opens a door for a student. Lead with care.</p>
       <p>እያንዳንዱ የዛሬ ሥራዎ የተማሪዎቻችንን ነገ ይገነባል።</p>
       <span class="hero-badge" id="yearBadge"></span>
@@ -23,31 +32,26 @@
 
     <div class="stats">
       <div class="card stat slow" style="--i:1">
-      
         <span class="stat-num" id="statStudents">0</span>
         <strong>Students</strong>
         <span class="muted" id="subStudents"></span>
       </div>
       <div class="card stat slow" style="--i:2">
-        
         <span class="stat-num" id="statTeachers">0</span>
         <strong>Teachers</strong>
         <span class="muted" id="subTeachers"></span>
       </div>
       <div class="card stat slow" style="--i:3">
-        
         <span class="stat-num" id="statClasses">0</span>
         <strong>Classes</strong>
         <span class="muted" id="subClasses"></span>
       </div>
       <div class="card stat slow" style="--i:4">
-       
         <span class="stat-num" id="statSubjects">0</span>
         <strong>Subjects</strong>
         <span class="muted" id="subSubjects"></span>
       </div>
       <div class="card stat slow" style="--i:5">
-       
         <span class="stat-num" id="statRequests">0</span>
         <strong>Class requests</strong>
         <span class="muted" id="subRequests"></span>
