@@ -287,5 +287,14 @@ if (nav) {
   nav.scrollTop = Number(sessionStorage.getItem('menuScroll')) || 0;
   nav.addEventListener('scroll', () => sessionStorage.setItem('menuScroll', nav.scrollTop));
 }
+// ---------- The mouse wheel over the sidebar moves ONLY the sidebar ----------
+if (nav) {
+  nav.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || !window.matchMedia('(min-width: 961px)').matches) return; // zoom and phones: unchanged
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? nav.clientHeight : 1;
+    nav.scrollTop += e.deltaY * unit;
+  }, { passive: false });
+}
 // The menu and buttons are ready: show the page
 document.body.classList.remove('booting');
