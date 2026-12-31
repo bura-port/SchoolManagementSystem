@@ -74,7 +74,12 @@ function preview() {
     const problem = checkRow(r);
     const tr = document.createElement('tr');
     tr.className = problem ? 'bad-row' : 'ok-row';
-    tr.append(cell(i + 1), cell(r.fullName), cell(r.className), cell(problem ? '❌ ' + problem : '✅ OK'));
+      const result = cell('');
+    const badge = document.createElement('span');
+    badge.className = 'tp-status' + (problem ? ' bad' : '');
+    badge.textContent = problem || 'Ready';
+    result.append(badge);
+    tr.append(cell(i + 1), cell(r.fullName), cell(r.className), result);
     body.append(tr);
     if (!problem) validRows.push(r);
   });
@@ -99,10 +104,12 @@ document.getElementById('csvFile').addEventListener('change', (e) => {
   reader.readAsText(file);
 });
 
-document.getElementById('importBtn').addEventListener('click', async () => {
+document.getElementById('importBtn').addEventListener('click', async (e) => {
+  const button = e.currentTarget;
   errBox.textContent = '';
   if (!validRows.length) return;
   if (!confirm('Register ' + validRows.length + ' student(s)?')) return;
+  button.disabled = true;
   try {
     const result = await api('/api/management/students/import', { method: 'POST', body: { rows: validRows } });
     created = result.created;
@@ -120,7 +127,10 @@ document.getElementById('importBtn').addEventListener('click', async () => {
     previewCard.hidden = true;
     pasteBox.value = '';
     validRows = [];
-  } catch (err) { errBox.textContent = err.message; }
+  } catch (err) {
+    errBox.textContent = err.message;
+    button.disabled = false;
+  }
 });
 
 document.getElementById('downloadBtn').addEventListener('click', () => {
