@@ -92,4 +92,13 @@ body.admin-v2 .sf-item > summary { display: flex; flex-wrap: wrap; align-items: 
 .sf-doc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid #e6ebef; }
 .sf-doc span { display: block; margin: 0; font-size: .85rem; overflow-wrap: anywhere; }
 body.admin-v2 .tp-actions a.tp-btn { display: inline-block; text-decoration: none; }
-.sf-print { margin-top: .8rem; }
+.sf-print { margin-top: .8rem; }  
+/* ===== Import page ===== */
+.im-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.im-choice { border: 2px dashed #99d5cc; border-radius: 12px; padding: 1rem; background: #f8fdfc; }
+.im-choice label { margin: 0; }
+.im-choice p { margin: .2rem 0 .6rem; font-size: .9rem; }
+body.admin-v2 .im-choice textarea { width: 100%; min-height: 9rem; padding: .6rem; border: 1px solid #ccd3db; border-radius: 8px; }
+.im-scroll { overflow-x: auto; }
+.tp-status.bad { background: #fdeceb; color: #b3261e; }
+body.admin-v2[data-portal] .tp-add:disabled { opacity: .5; cursor: not-allowed; }
