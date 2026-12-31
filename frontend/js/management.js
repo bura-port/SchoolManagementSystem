@@ -270,7 +270,7 @@ async function resetPassword(userId, name) {
   const menu = document.createElement('details');
   menu.className = 'account';
   const button = document.createElement('summary');
-  button.textContent = 'Account ▾';
+  button.textContent = 'Account ';
   const list = document.createElement('div');
   list.className = 'account-menu';
   list.append(...items);
