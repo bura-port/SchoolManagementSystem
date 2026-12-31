@@ -168,9 +168,9 @@ async function resetPassword(userId, name) {
   overlay.className = 'all-overlay';
   overlay.setAttribute('aria-label', 'All students');
   overlay.innerHTML =
-    '<button type="button" class="all-close" aria-label="Close">✕</button>' +
+    '<button type="button" class="all-close" aria-label="Close">Close</button>' +
     '<div class="all-body"><h1>All students</h1>' +
-    '<div class="all-search"><span aria-hidden="true">🔍</span>' +
+    '<div class="all-search">' +
     '<input type="search" placeholder="Search by name or ID" aria-label="Search all students"></div>' +
     '<p class="all-summary"></p><div class="all-content"></div></div>';
   document.body.append(overlay);
