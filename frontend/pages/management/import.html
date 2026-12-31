@@ -7,58 +7,66 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/part2.css">
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
+<body class="admin-v2">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
+
   <main class="page">
-    <h1>📥 Import students</h1>
+    <header class="tp-head">
+      <h1>Import students</h1>
+      <p>Register up to 500 students at once in the current academic year.</p>
+    </header>
 
-    <section class="card import-box">
-      <p>Register many students at once. You need two columns: the student's <strong>full name</strong> and the <strong>class</strong>. The class must already exist, for example <em>Grade 9A</em>. New students are registered in the current academic year.</p>
-      <ol class="import-steps">
-        <li><strong>From Excel:</strong> select the two columns (name, then class), copy them with Ctrl + C, and paste into the box below.</li>
-        <li><strong>Or with a file:</strong> in Excel choose <em>File → Save As → CSV</em>, then choose that file below.</li>
-      </ol>
-
-      <label for="csvFile">Choose a CSV file</label>
-      <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain">
-
-      <label for="paste">...or paste the two columns here</label>
-      <textarea id="paste"></textarea>
-
-      <p id="error" class="error"></p>
-      <button id="previewBtn" type="button" class="secondary">🔍 Check the list</button>
+    <section class="tp-panel import-box">
+      <h2>Add your list</h2>
+      <p>You need two columns: <strong>full name</strong> and <strong>class</strong>. The class must already exist, for example Grade 9A.</p>
+      <div class="im-choices">
+        <div class="im-choice">
+          <label for="csvFile">Choose a CSV file</label>
+          <p class="muted">In Excel, choose File, Save As, then CSV.</p>
+          <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain">
+        </div>
+        <div class="im-choice">
+          <label for="paste">Or paste from Excel</label>
+          <p class="muted">Select the two columns, copy, and paste here.</p>
+          <textarea id="paste" placeholder="Full name, Class"></textarea>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <button id="previewBtn" type="button" class="tp-add">Check the list</button>
     </section>
 
-    <section class="card" id="previewCard" style="margin-top:1rem" hidden>
+    <section class="tp-panel" id="previewCard" hidden>
       <h2>Check before importing</h2>
       <p id="previewSummary" class="muted"></p>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>#</th><th>Full name</th><th>Class</th><th>Result</th></tr></thead>
+      <div class="im-scroll">
+        <table class="tp-table">
+          <thead><tr><th>No.</th><th>Full name</th><th>Class</th><th>Result</th></tr></thead>
           <tbody id="previewRows"></tbody>
         </table>
       </div>
-      <p class="muted">Only the ✅ rows are registered. Every new student gets the next free ID and the default password.</p>
-      <button id="importBtn" type="button">✅ Import the valid students</button>
+      <p class="muted">Only rows marked Ready are registered. Each student gets the next free ID and the default password.</p>
+      <button id="importBtn" type="button" class="tp-add">Import valid students</button>
     </section>
 
-    <section class="card" id="resultCard" style="margin-top:1rem" hidden>
+    <section class="tp-panel" id="resultCard" hidden>
       <h2>Students registered</h2>
-      <p id="resultSummary" class="success"></p>
-      <div style="overflow-x:auto">
-        <table>
+      <p id="resultSummary" class="success" role="status"></p>
+      <div class="im-scroll">
+        <table class="tp-table">
           <thead><tr><th>Student ID</th><th>Full name</th><th>Class</th></tr></thead>
           <tbody id="resultRows"></tbody>
         </table>
       </div>
-      <button id="downloadBtn" type="button" class="secondary" style="width:auto">⬇ Download this list (CSV)</button>
       <p class="muted">Give each student their ID. They log in with the default password and must choose their own.</p>
+      <button id="downloadBtn" type="button" class="tp-add">Download this list (CSV)</button>
     </section>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
