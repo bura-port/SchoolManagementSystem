@@ -3,6 +3,7 @@ const message = document.getElementById('message');
 const error = document.getElementById('error');
 const searchBox = document.getElementById('search');
 const viewSelect = document.getElementById('view');
+const classSelect = document.getElementById('classId');
 const tabsBox = document.getElementById('classTabs');
 const panel = document.getElementById('studentPanel');
 
@@ -12,21 +13,22 @@ let students = [];
 let selectedClass = null;
 let currentOption = null;
 
-function viewYearId() { return Number(viewSelect.value) || null; }
-function viewLabel() {
-  const o = viewSelect.options[viewSelect.selectedIndex];
-  return o ? o.textContent : '';
+const viewYearId = () => Number(viewSelect.value) || null;
+
+function make(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
 
 function fillClassSelect(select, selectedId) {
-  select.replaceChildren();
-  classes.forEach(c => {
-    const option = document.createElement('option');
+  select.replaceChildren(...classes.map(c => {
+    const option = make('option', c.name);
     option.value = c.id;
-    option.textContent = c.name;
-    if (c.id === selectedId) option.selected = true;
-    select.append(option);
-  });
+    option.selected = c.id === selectedId;
+    return option;
+  }));
 }
 
 async function run(task) {
@@ -35,136 +37,109 @@ async function run(task) {
   try { await task(); } catch (err) { error.textContent = err.message; }
 }
 
-function matches(s, q) {
-  return s.full_name.toLowerCase().includes(q) || s.login_id.toLowerCase().includes(q);
-}
-
-// ---------- Academic year / semester selector ----------
 function buildViewOptions() {
   viewSelect.replaceChildren();
   currentOption = null;
+
+  const add = (value, label) => {
+    const option = make('option', label);
+    option.value = value;
+    viewSelect.append(option);
+    return option;
+  };
+
   if (!terms.years.length) {
-    const o = document.createElement('option');
-    o.value = '';
-    o.textContent = 'No academic year yet: showing all students';
-    viewSelect.append(o);
+    add('', 'No academic year yet: showing all students');
     return;
   }
   terms.years.forEach(y => {
-    const yo = document.createElement('option');
-    yo.value = y.id;
-    yo.textContent = y.name + ' · all students';
-    viewSelect.append(yo);
-    if (y.is_current && !currentOption) currentOption = yo;
+    const yearOption = add(y.id, y.name + ', all students');
+    if (y.is_current && !currentOption) currentOption = yearOption;
 
     terms.semesters.filter(s => s.academic_year_id === y.id).forEach(s => {
-      const so = document.createElement('option');
-      so.value = y.id;
-      so.textContent = y.name + ' · ' + s.name + (s.is_current ? ' (current)' : '');
-      viewSelect.append(so);
-      if (s.is_current) currentOption = so;
+      const option = add(y.id, y.name + ', ' + s.name + (s.is_current ? ' (current)' : ''));
+      if (s.is_current) currentOption = option;
     });
   });
   (currentOption || viewSelect.options[0]).selected = true;
 }
 
-// ---------- One student row ----------
-function studentRow(s) {
-  const tr = document.createElement('tr');
+function actionButton(label, onClick, extra = '') {
+  const button = make('button', label, 'tp-btn ' + extra);
+  button.type = 'button';
+  button.addEventListener('click', onClick);
+  return button;
+}
 
-  [s.full_name, s.login_id].forEach(text => {
-    const td = document.createElement('td');
-    td.textContent = text;
-    tr.append(td);
-  });
-
-  const classTd = document.createElement('td');
-  const select = document.createElement('select');
-  fillClassSelect(select, s.class_id);
-  select.addEventListener('change', () => run(async () => {
+function changeClass(s, select) {
+  run(async () => {
     await api('/api/management/students/' + s.id + '/class', {
       method: 'PATCH',
       body: { classId: Number(select.value), yearId: viewYearId() }
     });
     message.textContent = 'Class changed for ' + s.full_name + ' to ' + select.options[select.selectedIndex].text + '.';
-    load();
-  }));
-  classTd.append(select);
-  tr.append(classTd);
-
-  const statusTd = document.createElement('td');
-  statusTd.textContent = s.is_active ? 'Active' : 'Disabled';
-  tr.append(statusTd);
-
-  const actionTd = document.createElement('td');
-  actionTd.append(actionMenu([
-    {
-      icon: '🔑', label: 'Reset password', className: 'secondary',
-      onClick: () => resetPassword(s.id, s.full_name)
-    },
-    {
-      icon: s.is_active ? '⏸' : '▶', label: s.is_active ? 'Deactivate' : 'Activate', className: 'warn',
-      onClick: () => run(async () => {
-        await api('/api/management/students/' + s.id, {
-          method: 'PATCH',
-          body: { active: !s.is_active }
-        });
-        load();
-      })
-    },
-    {
-      icon: '🗑', label: 'Delete', className: 'danger',
-      onClick: () => {
-        const marks = s.mark_count ? ' and their ' + s.mark_count + ' mark(s)' : '';
-        if (!confirm('Permanently delete ' + s.full_name + marks + ' from every academic year? This cannot be undone.\n\nTo keep the records, use Deactivate instead.')) return;
-        run(async () => {
-          await api('/api/management/students/' + s.id, { method: 'DELETE' });
-          message.textContent = s.full_name + ' was deleted.';
-          load();
-        });
-      }
-    }
-  ]));
-  tr.append(actionTd);
-  return tr;
-}
-
-function studentTable(list) {
-  const table = document.createElement('table');
-  const thead = document.createElement('thead');
-  const headRow = document.createElement('tr');
-  ['Name', 'Student ID', 'Class', 'Status', 'Actions'].forEach(t => {
-    const th = document.createElement('th');
-    th.textContent = t;
-    headRow.append(th);
+    await load();
   });
-  thead.append(headRow);
-  const tbody = document.createElement('tbody');
-  list.forEach(s => tbody.append(studentRow(s)));
-  table.append(thead, tbody);
-  return table;
 }
 
-// ---------- Class buttons (left to right, ascending) and the panel ----------
+function toggleActive(s) {
+  run(async () => {
+    await api('/api/management/students/' + s.id, {
+      method: 'PATCH',
+      body: { active: !s.is_active }
+    });
+    await load();
+  });
+}
+
+function removeStudent(s) {
+  const marks = s.mark_count ? ' and their ' + s.mark_count + ' mark(s)' : '';
+  if (!confirm('Permanently delete ' + s.full_name + marks + ' from every academic year? This cannot be undone.\n\nTo keep the records, use Deactivate instead.')) return;
+  run(async () => {
+    await api('/api/management/students/' + s.id, { method: 'DELETE' });
+    message.textContent = s.full_name + ' was deleted.';
+    await load();
+  });
+}
+
+function studentRow(s) {
+  const classCell = make('td');
+  const select = make('select');
+  select.setAttribute('aria-label', 'Class of ' + s.full_name);
+  fillClassSelect(select, s.class_id);
+  select.addEventListener('change', () => changeClass(s, select));
+  classCell.append(select);
+
+  const statusCell = make('td');
+  statusCell.append(make('span', s.is_active ? 'Active' : 'Disabled', 'tp-status' + (s.is_active ? '' : ' off')));
+
+  const actions = make('div', '', 'tp-actions');
+  actions.append(
+    actionButton('Reset password', () => resetPassword(s.id, s.full_name)),
+    actionButton(s.is_active ? 'Deactivate' : 'Activate', () => toggleActive(s)),
+    actionButton('Delete', () => removeStudent(s), 'delete')
+  );
+  const actionCell = make('td');
+  actionCell.append(actions);
+
+  const row = make('tr');
+  row.append(make('td', s.full_name), make('td', s.login_id), classCell, statusCell, actionCell);
+  return row;
+}
+
 function renderTabs() {
-  tabsBox.replaceChildren();
-  classes.forEach(c => {
-    const n = students.filter(s => s.class_id === c.id).length;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'class-tab' + (c.id === selectedClass ? ' on' : '');
-    b.append(document.createTextNode(c.name));
-    const count = document.createElement('span');
-    count.className = 'count';
-    count.textContent = n;
-    b.append(count);
-    b.addEventListener('click', () => {
+  tabsBox.replaceChildren(...classes.map(c => {
+    const tab = make('button', c.name, 'class-tab' + (c.id === selectedClass ? ' on' : ''));
+    tab.type = 'button';
+    tab.setAttribute('aria-pressed', String(c.id === selectedClass));
+    tab.append(make('span', students.filter(s => s.class_id === c.id).length, 'count'));
+    tab.addEventListener('click', () => {
       selectedClass = c.id;
       searchBox.value = '';
       render();
     });
-    tabsBox.append(b);
-  });
+    return tab;
+  }));
 }
 
 function render() {
@@ -172,42 +147,39 @@ function render() {
   renderTabs();
   panel.replaceChildren();
 
+  const active = students.filter(s => s.is_active).length;
+  document.getElementById('summary').textContent =
+    students.length + ' students, ' + active + ' active, ' + (students.length - active) + ' disabled';
+
+  const card = make('section', '', 'tp-panel');
+  panel.append(card);
+
   if (!classes.length) {
-    panel.textContent = 'No classes yet. Add one on the Classes and subjects page.';
+    card.append(make('p', 'No classes yet. Add one on the Classes and subjects page.', 'muted'));
     return;
   }
 
-  let list, title;
-  if (q) {
-    list = students.filter(s => matches(s, q));
-    title = 'Search results';
-  } else {
-    const cls = classes.find(c => c.id === selectedClass);
-    list = students.filter(s => s.class_id === selectedClass);
-    title = (cls ? cls.name : '') + ' · ' + viewLabel();
-  }
+  const cls = classes.find(c => c.id === selectedClass);
+  const list = q
+    ? students.filter(s => s.full_name.toLowerCase().includes(q) || s.login_id.toLowerCase().includes(q))
+    : students.filter(s => s.class_id === selectedClass);
 
-  const card = document.createElement('section');
-  card.className = 'card class-card';
-  const head = document.createElement('div');
-  head.className = 'class-head';
-  const h2 = document.createElement('h2');
-  h2.textContent = title;
-  const count = document.createElement('span');
-  count.className = 'badge';
-  count.textContent = list.length + (list.length === 1 ? ' student' : ' students');
-  head.append(h2, count);
-  card.append(head);
+  card.append(make('h2', q ? 'Search results (' + list.length + ')' : cls.name + ' (' + list.length + ')'));
 
   if (!list.length) {
-    const empty = document.createElement('p');
-    empty.className = 'muted';
-    empty.textContent = q ? 'No students match your search.' : 'No students in this class for this academic year.';
-    card.append(empty);
-  } else {
-    card.append(studentTable(list));
+    card.append(make('p', q ? 'No students match your search.' : 'No students in this class for this academic year.', 'muted'));
+    return;
   }
-  panel.append(card);
+
+  const head = make('tr');
+  ['Name', 'Student ID', 'Class', 'Status', 'Actions'].forEach(t => head.append(make('th', t)));
+  const thead = make('thead');
+  thead.append(head);
+  const tbody = make('tbody');
+  tbody.append(...list.map(studentRow));
+  const table = make('table', '', 'tp-table');
+  table.append(thead, tbody);
+  card.append(table);
 }
 
 async function load() {
@@ -216,37 +188,46 @@ async function load() {
   render();
 }
 
-viewSelect.addEventListener('change', load);
+viewSelect.addEventListener('change', () => run(load));
 searchBox.addEventListener('input', render);
+classSelect.addEventListener('change', () => sessionStorage.setItem('registerClass', classSelect.value));
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   run(async () => {
-    const classId = Number(document.getElementById('classId').value);
+    const classId = Number(classSelect.value);
+    const nameBox = document.getElementById('fullName');
     const result = await api('/api/management/students', {
       method: 'POST',
-      body: { fullName: document.getElementById('fullName').value, classId }
+      body: { fullName: nameBox.value, classId }
     });
-    message.textContent = 'Registered. Student ID: ' + result.loginId + '. They log in with the default password and must change it.';
-    form.reset();
+    message.textContent = 'Registered in ' + classSelect.options[classSelect.selectedIndex].text +
+      '. Student ID: ' + result.loginId + '. They log in with the default password and must change it.';
+
+    // Clear only the name, so the class stays selected
+    nameBox.value = '';
+    nameBox.focus();
+    sessionStorage.setItem('registerClass', classId);
+
     selectedClass = classId;
+    searchBox.value = '';
     if (currentOption) currentOption.selected = true;
-    load();
+    await load();
   });
 });
 
-async function start() {
+run(async () => {
   [classes, terms] = await Promise.all([
     api('/api/management/classes'),
     api('/api/management/terms')
   ]);
   classes = sortClasses(classes);
-  selectedClass = classes.length ? classes[0].id : null;
-  if (!classes.length) {
-    error.textContent = 'Add at least one class first (Classes and subjects page).';
-  }
-  fillClassSelect(document.getElementById('classId'));
+
+  const saved = Number(sessionStorage.getItem('registerClass'));
+  const start = classes.find(c => c.id === saved) || classes[0];
+  selectedClass = start ? start.id : null;
+  fillClassSelect(classSelect, selectedClass);
+
   buildViewOptions();
-  load();
-}
-start();
+  await load();
+});
