@@ -135,3 +135,4 @@ input.invalid { border-color: #b3261e !important; background: #fdeceb; }
   .dash .slow { animation: none; }
   .dash .bar { transition: none; }
 }
+button.all-close, button.all-close:hover { width: auto; padding: 0 1rem; font-size: .9rem; transform: none; }
