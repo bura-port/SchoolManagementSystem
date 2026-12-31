@@ -57,7 +57,7 @@ if (!loginForm) {
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'nav-toggle';
-      toggle.textContent = '☰ Menu';
+      toggle.textContent = ' Menu';
       toggle.setAttribute('aria-expanded', 'false');
       toggle.addEventListener('click', () => {
         const open = bar.classList.toggle('nav-open');
