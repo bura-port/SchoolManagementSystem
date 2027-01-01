@@ -7,35 +7,37 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/part2.css">
+  <link rel="stylesheet" href="/css/results.css">
 </head>
-<body>
+<body class="res">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
-  <main class="page">
-    <h1>📄 Reports</h1>
-    <p class="muted">Report cards and the marks overview use only marks approved by management.</p>
 
-    <section class="card">
+  <main class="page">
+    <header class="rs-head">
+      <h1>Reports</h1>
+      <p>Report cards and the marks overview use only marks approved by management.</p>
+    </header>
+
+    <section class="rs-panel">
       <label for="semester">Semester</label>
       <select id="semester"></select>
     </section>
 
     <div id="classTabs" class="class-tabs"></div>
-    <p id="error" class="error"></p>
+    <p id="error" class="error" role="alert"></p>
 
-    <section class="card" style="margin-top:1rem">
-      <div class="row-head">
-        <h2 id="title" style="margin:0">Marks overview</h2>
-        <div class="row-actions">
-          <button id="allBtn" type="button">🖨 Print all report cards</button>
-          <button id="csvBtn" type="button" class="secondary">⬇ Download marks (CSV)</button>
-        </div>
+    <section class="rs-panel">
+      <h2 id="title">Marks overview</h2>
+      <div class="rs-actions rs-tools">
+        <button id="allBtn" type="button" class="rs-approve">Print all report cards</button>
+        <button id="csvBtn" type="button" class="rs-return">Download marks (CSV)</button>
       </div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>Student</th><th>ID</th><th>Subjects complete</th><th>Average</th><th>Grade</th><th>Rank</th><th></th></tr></thead>
+      <div class="rs-scroll">
+        <table class="rs-table">
+          <thead><tr><th>Student</th><th>ID</th><th>Subjects complete</th><th>Average</th><th>Grade</th><th>Rank</th><th>Report</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -44,6 +46,7 @@
 
     <div id="printArea"></div>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
