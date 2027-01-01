@@ -17,7 +17,12 @@ function el(tag, text, className) {
 
 function teacherText(subjectId) {
   if (!subjectId) return '';
-  return current.teachers[subjectId] ? '👤 ' + current.teachers[subjectId] : '⚠ No teacher assigned';
+  return current.teachers[subjectId] || 'No teacher assigned';
+}
+
+function paint(cell, subjectId) {
+  const i = current.subjects.findIndex(s => s.id === Number(subjectId));
+  cell.style.background = i < 0 ? '' : 'hsl(' + ((i * 137) % 360) + ' 75% 92%)';
 }
 
 function render() {
@@ -58,11 +63,13 @@ function render() {
       const value = slotMap.get(day + '|' + p.period);
       if (value) select.value = String(value);
 
-      const caption = el('div', teacherText(value), 'tt-teacher');
+          const caption = el('div', teacherText(value), 'tt-teacher');
       select.addEventListener('change', () => {
         dirty = true;
         caption.textContent = teacherText(Number(select.value));
+        paint(td, select.value);
       });
+      paint(td, value);
       td.append(select, caption);
       tr.append(td);
     });
@@ -119,6 +126,7 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   if (!confirm('Remove every lesson from this class timetable? (Save to confirm.)')) return;
   gridBox.querySelectorAll('select').forEach(s => { s.value = ''; });
   gridBox.querySelectorAll('.tt-teacher').forEach(c => { c.textContent = ''; });
+    gridBox.querySelectorAll('td').forEach(td => { td.style.background = ''; });
   dirty = true;
 });
 
