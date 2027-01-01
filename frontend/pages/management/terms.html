@@ -5,40 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Academic terms</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/teaching.css">
 </head>
-<body>
+<body class="teach">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
+
   <main class="page">
-    <h1>Academic years and semesters</h1>
-    <div class="cards">
-      <section class="card">
-        <h2>Add an academic year</h2>
-        <form id="yearForm" class="inline-form">
-          <input id="yearName" placeholder="e.g. 2026/2027" required>
-          <button type="submit">Add</button>
-        </form>
-      </section>
-      <section class="card">
-        <h2>Add a semester</h2>
-        <form id="semesterForm" class="form-grid">
-          <div>
-            <label for="yearId">Academic year</label>
-            <select id="yearId" required></select>
-          </div>
-          <div>
-            <label for="semesterName">Semester name</label>
-            <input id="semesterName" placeholder="e.g. Semester 1" required>
-          </div>
-          <button type="submit">Add</button>
-        </form>
-      </section>
-    </div>
-    <p id="error" class="error"></p>
-    <div id="termList"></div>
+    <header class="tc-head">
+      <h1>Academic years and semesters</h1>
+      <p id="summary">Loading terms...</p>
+    </header>
+
+    <section class="tc-panel">
+      <div class="tc-title"><h2>Add an academic year</h2></div>
+      <form id="yearForm" class="tc-form">
+        <input id="yearName" placeholder="e.g. 2026/2027" aria-label="Academic year name" required>
+        <button type="submit" class="tc-add">Add year</button>
+      </form>
+    </section>
+
+    <section class="tc-panel">
+      <div class="tc-title"><h2>Add a semester</h2></div>
+      <form id="semesterForm" class="tc-form tc-fields">
+        <div>
+          <label for="yearId">Academic year</label>
+          <select id="yearId" required></select>
+        </div>
+        <div>
+          <label for="semesterName">Semester name</label>
+          <input id="semesterName" placeholder="e.g. Semester 1" required>
+        </div>
+        <button type="submit" class="tc-add">Add semester</button>
+      </form>
+    </section>
+
+    <p id="error" class="error" role="alert"></p>
+    <div id="termList" class="tc-timeline"></div>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
