@@ -101,4 +101,13 @@ body.admin-v2 .tp-actions a.tp-btn { display: inline-block; text-decoration: non
 body.admin-v2 .im-choice textarea { width: 100%; min-height: 9rem; padding: .6rem; border: 1px solid #ccd3db; border-radius: 8px; }
 .im-scroll { overflow-x: auto; }
 .tp-status.bad { background: #fdeceb; color: #b3261e; }
-body.admin-v2[data-portal] .tp-add:disabled { opacity: .5; cursor: not-allowed; }
+body.admin-v2[data-portal] .tp-add:disabled { opacity: .5; cursor: not-allowed; }  
+/* ===== New applicants page ===== */
+.ap-switch { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.ap-switch p { margin: 0; font-weight: 600; }
+.ap-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; padding: .9rem 0; }
+.ap-info span { display: block; font-size: .8rem; color: #5b6775; }
+.ap-info strong { overflow-wrap: anywhere; }
+.tp-status.ap-pending { background: #fef3c7; color: #92400e; }
+.tp-status.ap-registered { background: #dbeafe; color: #1e40af; }
+.tp-status.ap-rejected { background: #fdeceb; color: #b3261e; }
