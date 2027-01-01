@@ -2,7 +2,6 @@ const semSelect = document.getElementById('semester');
 const tabsBox = document.getElementById('classTabs');
 const box = document.getElementById('rankBox');
 const errorBox = document.getElementById('error');
-const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 let classes = [];
 let selectedClass = null;
 
@@ -14,14 +13,14 @@ function el(tag, text, className) {
 }
 
 function podium(list, detail) {
-  const wrap = el('div', undefined, 'podium');
+  const wrap = el('div', undefined, 'rs-podium');
   list.forEach(r => {
-    const card = el('div', undefined, 'medal-card r' + Math.min(r.rank, 3));
+    const card = el('div', undefined, 'rs-place p' + Math.min(r.rank, 3));
     card.append(
-      el('div', MEDALS[r.rank] || '🏅', 'medal'),
-      el('div', r.full_name, 'who'),
-      el('div', r.login_id),
-      el('div', detail(r), 'avg')
+      el('span', 'Rank ' + r.rank, 'rs-rank'),
+      el('strong', r.full_name),
+      el('span', r.login_id),
+      el('span', detail(r))
     );
     wrap.append(card);
   });
@@ -29,21 +28,20 @@ function podium(list, detail) {
 }
 
 function table(headers, rowsData) {
-  const wrap = el('div');
-  wrap.style.overflowX = 'auto';
-  const t = el('table');
+  const wrap = el('div', undefined, 'rs-scroll');
+  const t = el('table', undefined, 'rs-table');
   const head = el('tr');
   headers.forEach(h => head.append(el('th', h)));
   t.append(head);
   rowsData.forEach(cells => {
-    const tr = el('tr');
+    const ranked = headers[0] === 'Rank' && cells[0] <= 3;
+    const tr = el('tr', undefined, ranked ? 'p' + cells[0] : undefined);
     cells.forEach(c => tr.append(el('td', c)));
     t.append(tr);
   });
   wrap.append(t);
   return wrap;
 }
-
 function render(data) {
   box.replaceChildren();
   const title = data.class.name + ' · ' + data.yearName + ' · ' + data.semester.name;
@@ -51,7 +49,7 @@ function render(data) {
   // Top 3 of the semester
   const top = el('section', undefined, 'card');
   top.style.marginTop = '1rem';
-  top.append(el('h2', '🏆 Top 3 · ' + title));
+  top.append(el('h2', 'Top 3 : ' + title));
   if (data.top3.length) {
     top.append(podium(data.top3, r => 'Total ' + r.total + ' · Average ' + r.average));
   } else if (!data.subjects.length) {
@@ -64,7 +62,7 @@ function render(data) {
   // Top 3 of the academic year
   const yearCard = el('section', undefined, 'card');
   yearCard.style.marginTop = '1rem';
-  yearCard.append(el('h2', '🏆 Top 3 of the academic year ' + data.yearName + ' (both semesters)'));
+  yearCard.append(el('h2', ' Top 3 of the academic year ' + data.yearName + ' (both semesters)'));
   if (data.year.available) {
     yearCard.append(podium(data.year.top3, r => 'Year average ' + r.average + '  (' + r.semAverages.join(' and ') + ')'));
     yearCard.append(el('h3', 'Year ranking'));
@@ -85,7 +83,7 @@ function render(data) {
     full.append(table(
       ['Rank', 'Student', 'ID', ...data.subjects.map(s => s.name), 'Total', 'Average'],
       data.ranked.map(r => [
-        (MEDALS[r.rank] || '') + ' ' + r.rank,
+         r.rank,
         r.full_name,
         r.login_id,
         ...data.subjects.map(s => r.totals[s.id]),
