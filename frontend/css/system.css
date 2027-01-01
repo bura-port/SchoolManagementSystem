@@ -29,3 +29,17 @@ body.sys .page input:focus-visible,
 body.sys .page textarea:focus-visible,
 body.sys .page select:focus-visible,
 body.sys .page button:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
+
+/* ===== Backups and Security ===== */
+.sy-block { display: block; margin-top: 1.25rem; }
+.sy-hero { border-top: 5px solid #ea580c; }
+.sy-scroll { overflow-x: auto; }
+.sy-table { width: 100%; border-collapse: collapse; }
+body.sys[data-portal] .sy-table th { background: #2b2f36; color: #fff; text-align: left; }
+.sy-table th, .sy-table td { padding: .55rem .7rem; border-bottom: 1px solid #d5d9df; }
+body.sys .sy-link, body.sys[data-portal] .sy-plain { display: inline-block; width: auto; margin: 0; padding: .3rem .9rem; background: #fff; color: #2b2f36; border: 1px solid #b9c0c9; border-radius: 6px; font-size: .85rem; text-decoration: none; }
+body.sys .sy-link:hover, body.sys[data-portal] .sy-plain:hover { background: #eceef1; }
+body.sys .sy-block > summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; color: #2b2f36; }
+body.sys .sy-block[open] > summary { margin-bottom: .75rem; }
+.sy-buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .75rem; }
+body.sys[data-portal] .sy-primary:disabled { opacity: .5; cursor: not-allowed; }
