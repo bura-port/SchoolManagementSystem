@@ -1,0 +1,28 @@
+body.teach[data-portal] { background: #f6f4fb; color: #221a36; }
+body.teach[data-portal] .page { max-width: 1100px; }
+body.teach[data-portal] .topbar { background: linear-gradient(100deg, #4c1d95, #7c3aed); box-shadow: 0 4px 18px rgba(76, 29, 149, .25); }
+body.teach[data-portal] #who { color: #fff; font-weight: 600; }
+body.teach[data-portal] .topbar .account summary { color: #fff; border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .15); }
+
+.tc-head { border-left: 6px solid #7c3aed; padding-left: 1rem; }
+body.teach[data-portal] .tc-head h1 { color: #3b1a78; margin-bottom: .2rem; }
+.tc-head p { margin: 0; color: #655c7a; }
+
+.tc-panel { background: #fff; border: 1px solid #e3dcf2; border-radius: 16px; padding: 1.25rem; margin-top: 1.25rem; box-shadow: 0 6px 20px rgba(76, 29, 149, .07); }
+.tc-title { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+body.teach[data-portal] .tc-title h2 { margin: 0; font-size: 1.1rem; color: #3b1a78; }
+.tc-count { background: #ede9fe; color: #5b21b6; border-radius: 999px; padding: .1rem .7rem; font-weight: 700; font-size: .85rem; }
+
+.tc-form { display: flex; flex-wrap: wrap; gap: .6rem; }
+body.teach .tc-form input { flex: 1 1 14rem; width: auto; margin: 0; border: 1px solid #cfc4e8; border-radius: 10px; }
+body.teach[data-portal] .tc-form .tc-add { width: auto; margin: 0; background: #6d28d9; border-radius: 10px; font-weight: 600; }
+body.teach[data-portal] .tc-form .tc-add:hover { background: #5b21b6; }
+
+body.teach .tc-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
+body.teach .tc-tile { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin: 0; padding: 1rem; background: #faf8ff; border: 1px solid #ddd3f3; border-top: 4px solid #8b5cf6; border-radius: 12px; }
+.tc-tile span { font-weight: 700; overflow-wrap: anywhere; }
+body.teach .tc-tile .tc-del { width: auto; margin: 0; padding: .25rem .7rem; background: #fff; color: #b91c1c; border: 1px solid #fecaca; border-radius: 8px; font-size: .8rem; }
+body.teach .tc-tile .tc-del:hover { background: #fef2f2; }
+
+body.teach .page input:focus-visible,
+body.teach .page button:focus-visible { outline: 2px solid #6d28d9; outline-offset: 2px; }
