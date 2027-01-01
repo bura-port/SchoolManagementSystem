@@ -6,27 +6,47 @@
   <title>New applicants</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
+<body class="admin-v2">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
+
   <main class="page">
-    <h1>🆕 New applicants</h1>
-    <p class="muted">Applications sent from the school's website. They stay here, with their documents, until you delete them.</p>
-        <section class="card" style="margin-bottom:1rem">
-      <p>Registration is <strong id="applyState">...</strong></p>
-      <button type="button" id="applyToggle" disabled>Please wait</button>
+    <header class="tp-head">
+      <h1>New applicants</h1>
+      <p id="summary">Loading applications...</p>
+    </header>
+
+    <section class="tp-panel ap-switch">
+      <p>Registration is <span id="applyState" class="tp-status off">...</span></p>
+      <button type="button" class="tp-add" id="applyToggle" disabled>Please wait</button>
     </section>
-    <div class="search">
-      <span aria-hidden="true">🔍</span>
-      <input id="search" type="search" placeholder="Search by name, school, zone, woreda, kebele or phone" aria-label="Search applicants">
-    </div>
-    <p id="summary" class="muted"></p>
-    <p id="error" class="error"></p>
-    <div id="list"></div>
+
+    <section class="tp-panel">
+      <div class="tp-form">
+        <div>
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="Name, school, zone, woreda, kebele or phone">
+        </div>
+        <div>
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="registered">Registered</option>
+            <option value="rejected">Not accepted</option>
+          </select>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div id="list"></div>
+    </section>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
