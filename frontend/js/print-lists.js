@@ -49,78 +49,74 @@ function sortedGrades(grades) {
   });
 }
 
-// One page per class (section): school name, year, grade and section, then No., name and ID only
-function printGrade(yearName, key, classMap) {
-  const today = new Date().toLocaleDateString();
-  const sheets = sortClasses([...classMap.keys()].map(name => ({ name }))).map(({ name }) => {
-    const students = classMap.get(name).slice().sort((a, b) => a.full_name.localeCompare(b.full_name));
+const yearSelect = document.getElementById('year');
+const gradeSelect = document.getElementById('grade');
+const printBtn = document.getElementById('printBtn');
+let years = new Map();
 
-    const sheet = el('section', undefined, 'list-sheet');
-    const head = el('div', undefined, 'list-head');
-    head.append(
-      el('h2', 'Buraticho School'),
-      el('p', 'STUDENT LIST'),
-      el('p', yearName + ' · ' + gradeLabel(key) + ' · ' + name)
-    );
-    sheet.append(head);
+function buildSheet(yearName, label, name, list) {
+  const students = [...list].sort((a, b) => a.full_name.localeCompare(b.full_name));
 
-    const table = el('table');
-    const hr = el('tr');
-    ['No.', 'Full name', 'Student ID'].forEach(t => hr.append(el('th', t)));
-    const thead = el('thead');
-    thead.append(hr);
-    const tbody = el('tbody');
-    students.forEach((s, i) => {
-      const tr = el('tr');
-      tr.append(el('td', i + 1), el('td', s.full_name), el('td', s.login_id));
-      tbody.append(tr);
-    });
-    table.append(thead, tbody);
-    sheet.append(table);
-    sheet.append(el('p', 'Total students: ' + students.length + ' · Printed on ' + today, 'list-foot'));
-    return sheet;
+  const head = el('div', undefined, 'list-head');
+  head.append(
+    el('h2', 'Buraticho School'),
+    el('p', 'STUDENT LIST'),
+    el('p', yearName + ' · ' + label + ' · ' + name)
+  );
+
+  const hr = el('tr');
+  ['No.', 'Full name', 'Student ID'].forEach(t => hr.append(el('th', t)));
+  const thead = el('thead');
+  thead.append(hr);
+  const tbody = el('tbody');
+  students.forEach((s, i) => {
+    const tr = el('tr');
+    tr.append(el('td', i + 1), el('td', s.full_name), el('td', s.login_id));
+    tbody.append(tr);
   });
+  const table = el('table');
+  table.append(thead, tbody);
 
-  printArea.replaceChildren(...sheets);
-  printArea.scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => window.print(), 300);
+  const sheet = el('section', undefined, 'list-sheet');
+  sheet.append(head, table,
+    el('p', 'Total students: ' + students.length + ' · Printed on ' + new Date().toLocaleDateString(), 'list-foot'));
+  return sheet;
 }
 
-function render(years) {
-  yearsBox.replaceChildren();
-  if (!years.size) {
-    yearsBox.textContent = 'No students are registered yet.';
-    return;
-  }
-  years.forEach((grades, yearName) => {
-    const total = [...grades.values()].reduce(
-      (sum, classMap) => sum + [...classMap.values()].reduce((s, list) => s + list.length, 0), 0);
+function preview() {
+  const grades = years.get(yearSelect.value);
+  const key = sortedGrades(grades).find(k => String(k) === gradeSelect.value);
+  const classMap = grades.get(key);
+  const names = sortClasses([...classMap.keys()].map(name => ({ name }))).map(c => c.name);
+  const total = [...classMap.values()].reduce((sum, list) => sum + list.length, 0);
 
-    const card = el('section', undefined, 'card');
-    card.style.marginTop = '1rem';
-    const head = el('div', undefined, 'row-head');
-    head.append(el('h2', '📅 ' + yearName), el('span', total + ' students', 'badge'));
-    card.append(head);
-
-    const buttons = el('div', undefined, 'print-buttons');
-    sortedGrades(grades).forEach(key => {
-      const classMap = grades.get(key);
-      const names = sortClasses([...classMap.keys()].map(name => ({ name }))).map(c => sectionOf(c.name));
-      const count = [...classMap.values()].reduce((s, list) => s + list.length, 0);
-      const btn = el('button', '🖨 ' + gradeLabel(key) + ' · sections ' + names.join(', ') + ' · ' + count + ' students', 'secondary');
-      btn.type = 'button';
-      btn.addEventListener('click', () => printGrade(yearName, key, classMap));
-      buttons.append(btn);
-    });
-    card.append(buttons);
-    yearsBox.append(card);
-  });
+  document.getElementById('count').textContent =
+    total + ' students, sections ' + names.map(sectionOf).join(', ');
+  printArea.replaceChildren(...names.map(name =>
+    buildSheet(yearSelect.value, gradeLabel(key), name, classMap.get(name))));
+  printBtn.disabled = false;
 }
+
+function fillGrades() {
+  gradeSelect.replaceChildren(...sortedGrades(years.get(yearSelect.value))
+    .map(key => new Option(gradeLabel(key), String(key))));
+  preview();
+}
+
+yearSelect.addEventListener('change', fillGrades);
+gradeSelect.addEventListener('change', preview);
+printBtn.addEventListener('click', () => window.print());
 
 async function start() {
   try {
-    const rows = await api('/api/management/students/all');
-    render(group(rows));
+    years = group(await api('/api/management/students/all'));
+    if (!years.size) {
+      document.getElementById('count').textContent = 'No students are registered yet.';
+      return;
+    }
+    yearSelect.replaceChildren(...[...years.keys()].sort().reverse().map(name => new Option(name, name)));
+    fillGrades();
   } catch (err) { errBox.textContent = err.message; }
 }
+start();
 start();
