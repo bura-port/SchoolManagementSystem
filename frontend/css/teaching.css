@@ -25,4 +25,23 @@ body.teach .tc-tile .tc-del { width: auto; margin: 0; padding: .25rem .7rem; bac
 body.teach .tc-tile .tc-del:hover { background: #fef2f2; }
 
 body.teach .page input:focus-visible,
-body.teach .page button:focus-visible { outline: 2px solid #6d28d9; outline-offset: 2px; }
+body.teach .page button:focus-visible { outline: 2px solid #6d28d9; outline-offset: 2px; }  
+/* ===== Assignments page ===== */
+.tc-fields { align-items: end; }
+.tc-fields > div { flex: 1 1 12rem; }
+.tc-fields label { margin: 0; font-size: .9rem; }
+body.teach select { width: 100%; margin: 0; border: 1px solid #cfc4e8; border-radius: 10px; }
+body.teach .page select:focus-visible { outline: 2px solid #6d28d9; outline-offset: 2px; }
+
+body.teach .tc-group { margin: .6rem 0 0; border: 1px solid #ddd3f3; border-radius: 12px; overflow: hidden; }
+body.teach .tc-group > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .8rem 1rem; list-style: none; cursor: pointer; color: #3b1a78; font-weight: 400; }
+.tc-group > summary::-webkit-details-marker { display: none; }
+.tc-group > summary::after { content: "Open"; margin-left: auto; color: #6d28d9; font-size: .85rem; font-weight: 600; }
+.tc-group[open] > summary::after { content: "Close"; }
+.tc-group > summary:hover, .tc-group[open] > summary { background: #f5f1ff; }
+.tc-body { padding: .25rem 1rem 1rem; border-top: 1px solid #ddd3f3; }
+.tc-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; padding: .65rem 0; border-bottom: 1px solid #ece7f7; }
+.tc-row span { display: block; font-size: .9rem; }
+body.teach .tc-row .tc-remove { width: auto; margin: 0; padding: .25rem .75rem; background: #fff; color: #b91c1c; border: 1px solid #fecaca; border-radius: 8px; font-size: .85rem; }
+.tc-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; }
+body.teach .tc-chips .tc-chip { width: auto; margin: 0; padding: .25rem .75rem; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; border-radius: 999px; font-size: .85rem; }
