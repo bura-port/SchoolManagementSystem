@@ -59,4 +59,31 @@ body.teach .tc-year-head .tc-remove { margin-left: auto; }
 .tc-now { background: #6d28d9; color: #fff; border-radius: 999px; padding: .15rem .75rem; font-size: .8rem; font-weight: 600; }
 body.teach .tc-set, body.teach .tc-year .tc-remove { width: auto; margin-top: 0; margin-bottom: 0; padding: .25rem .75rem; background: #fff; border-radius: 8px; font-size: .85rem; }
 body.teach .tc-set { color: #5b21b6; border: 1px solid #c4b5fd; }
-body.teach .tc-year .tc-remove { color: #b91c1c; border: 1px solid #fecaca; }
+body.teach .tc-year .tc-remove { color: #b91c1c; border: 1px solid #fecaca; }  
+/* ===== Class tabs ===== */
+body.teach .class-tabs button.class-tab { background: #fff; color: #5b21b6; border: 1px solid #c4b5fd; }
+body.teach .class-tabs button.class-tab.on { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+
+/* ===== Timetable ===== */
+body.teach[data-portal] .tt-grid th { background: #ede9fe; color: #3b1a78; }
+body.teach .tt-grid th, body.teach .tt-grid td { border-color: #ddd3f3; }
+body.teach .tt-grid select { background: #fff; }
+.tc-savebar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; padding: .75rem 0; background: #fff; border-top: 1px solid #ddd3f3; }
+body.teach[data-portal] .tc-savebar button { width: auto; margin: 0; padding: .5rem 1.1rem; border-radius: 10px; }
+body.teach[data-portal] .tc-savebar .tc-add { background: #6d28d9; color: #fff; }
+body.teach[data-portal] .tc-savebar .tc-clear { background: #fff; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* ===== Attendance ===== */
+body.teach .tc-fields input[type="date"] { width: 100%; }
+.tc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.tc-stat { background: #fff; border: 1px solid #e3dcf2; border-top: 4px solid #8b5cf6; border-radius: 12px; padding: 1rem; }
+.tc-stat span { display: block; font-size: .85rem; color: #655c7a; }
+.tc-stat strong { font-size: 1.8rem; color: #3b1a78; }
+.tc-scroll { overflow-x: auto; }
+.tc-table { width: 100%; border-collapse: collapse; }
+body.teach[data-portal] .tc-table th { background: #ede9fe; color: #3b1a78; }
+.tc-meter { display: flex; align-items: center; gap: .5rem; }
+.tc-meter span { flex: 1; min-width: 70px; height: .5rem; background: #ede9fe; border-radius: 999px; overflow: hidden; }
+.tc-meter i { display: block; height: 100%; background: #16a34a; }
+.tc-meter.low i { background: #dc2626; }
+.tc-meter.low b { color: #b91c1c; }
