@@ -89,7 +89,7 @@ function render() {
       el('td', r.rank ? r.rank + ' of ' + data.rankedCount : '—')
     );
     const td = el('td');
-    const btn = el('button', '🖨 Report card', 'secondary');
+       const btn = el('button', 'Report card', 'rs-print');
     btn.addEventListener('click', () => showCards([r]));
     td.append(btn);
     tr.append(td);
