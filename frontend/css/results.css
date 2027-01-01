@@ -47,3 +47,17 @@ body.res[data-portal] .rs-table .rs-print { width: auto; margin: 0; padding: .3r
 @media print {
   body.res[data-portal] { background: #fff; }
 }
+/* ===== Rank page ===== */
+body.res[data-portal] #rankBox .card { background: #fff; border: 1px solid #e7dfc9; border-radius: 8px; box-shadow: none; }
+body.res[data-portal] #rankBox h2,
+body.res[data-portal] #rankBox h3 { color: #064e3b; font-family: Georgia, "Times New Roman", serif; }
+.rs-podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.rs-place { display: flex; flex-direction: column; gap: .25rem; text-align: center; padding: 1.1rem; border: 1px solid #e7dfc9; border-top: 6px solid; border-radius: 10px; }
+.rs-place strong { font-size: 1.1rem; }
+.rs-rank { font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; font-weight: 700; }
+.rs-place.p1 { background: #fef6d8; border-top-color: #d4a017; }
+.rs-place.p2 { background: #f1f3f4; border-top-color: #9ca3af; }
+.rs-place.p3 { background: #f9ebdd; border-top-color: #b45309; }
+body.res .rs-table tr.p1 td { background: #fef6d8; font-weight: 700; }
+body.res .rs-table tr.p2 td { background: #f1f3f4; }
+body.res .rs-table tr.p3 td { background: #f9ebdd; }
