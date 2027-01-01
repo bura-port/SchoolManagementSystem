@@ -1,0 +1,38 @@
+body.res[data-portal] { background: #fbf9f4; color: #1c2b24; }
+body.res[data-portal] .page { max-width: 1100px; }
+body.res[data-portal] .topbar { background: #064e3b; border-bottom: 4px solid #d4a017; }
+body.res[data-portal] #who { color: #fff; font-weight: 600; }
+body.res[data-portal] .topbar .account summary { color: #fff; border-color: #d4a017; }
+
+.rs-head { border-bottom: 3px double #d4a017; padding-bottom: .75rem; }
+body.res[data-portal] .rs-head h1 { color: #064e3b; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; margin-bottom: .2rem; }
+.rs-head p { margin: 0; color: #5f6b64; }
+
+.rs-panel { background: #fff; border: 1px solid #e7dfc9; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.25rem; }
+.rs-panel label { margin: 0; font-weight: 600; }
+body.res select { max-width: 360px; border: 1px solid #cfc6aa; border-radius: 6px; }
+
+body.res .rs-item { margin: .75rem 0 0; background: #fff; border: 1px solid #e7dfc9; border-radius: 8px; overflow: hidden; }
+body.res .rs-item.waiting { border-left: 5px solid #d4a017; }
+body.res .rs-item > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .85rem 1rem; list-style: none; cursor: pointer; color: #064e3b; font-weight: 400; }
+.rs-item > summary::-webkit-details-marker { display: none; }
+.rs-item > summary::after { content: "Open"; margin-left: auto; color: #047857; font-size: .85rem; font-weight: 600; }
+.rs-item[open] > summary::after { content: "Close"; }
+.rs-item > summary:hover, .rs-item[open] > summary { background: #f3f8f4; }
+.rs-type { color: #5f6b64; font-size: .9rem; }
+.rs-body { padding: .25rem 1rem 1rem; border-top: 1px solid #e7dfc9; }
+
+.rs-scroll { overflow-x: auto; }
+.rs-table { width: 100%; border-collapse: collapse; }
+body.res[data-portal] .rs-table th { background: #064e3b; color: #fff; text-align: left; }
+.rs-table th, .rs-table td { padding: .5rem .7rem; border-bottom: 1px solid #e7dfc9; }
+
+.rs-status { display: inline-block; padding: .1rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #eef0ee; color: #4b5850; }
+.rs-status.submitted { background: #fef3c7; color: #854d0e; }
+.rs-status.approved { background: #d1fae5; color: #065f46; }
+.rs-status.returned { background: #fee2e2; color: #991b1b; }
+
+.rs-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+body.res[data-portal] .rs-actions button { width: auto; margin: 0; padding: .45rem 1.1rem; border-radius: 6px; font-weight: 600; }
+body.res[data-portal] .rs-actions .rs-approve { background: #047857; color: #fff; }
+body.res[data-portal] .rs-actions .rs-return { background: #fff; color: #854d0e; border: 1px solid #d4a017; }
