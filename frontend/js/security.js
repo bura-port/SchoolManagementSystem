@@ -16,8 +16,8 @@ async function load() {
       left.textContent = r.minutes + ' more minute(s)';
       const action = document.createElement('td');
       const btn = document.createElement('button');
-      btn.className = 'secondary';
-      btn.textContent = '🔓 Unlock';
+           btn.className = 'sy-plain';
+      btn.textContent = 'Unlock';
       btn.addEventListener('click', async () => {
         try {
           await api('/api/management/security/unlock', { method: 'POST', body: { key: r.key } });
