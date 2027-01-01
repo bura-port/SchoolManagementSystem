@@ -7,21 +7,35 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/phase3.css">
+  <link rel="stylesheet" href="/css/results.css">
 </head>
-<body>
+<body class="res">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
-  <main class="page">
-    <h1>🖨 Print student lists</h1>
-    <p class="muted">Choose a button to print the names and IDs of one grade in one academic year. All its sections (A, B, C...) print together, each on its own page. In the print window choose your printer, or <strong>Save as PDF</strong> as the destination. Only active students are listed.</p>
 
-    <p id="error" class="error"></p>
-    <div id="years"></div>
+  <main class="page">
+    <header class="rs-head">
+      <h1>Print student lists</h1>
+      <p>Only active students are listed. Each section prints on its own page. To make a PDF, choose Save as PDF in the print window.</p>
+    </header>
+
+    <section class="rs-panel">
+      <div class="rs-picker">
+        <div><label for="year">Academic year</label><select id="year"></select></div>
+        <div><label for="grade">Grade</label><select id="grade"></select></div>
+      </div>
+      <p id="count" class="muted"></p>
+      <div class="rs-actions">
+        <button id="printBtn" type="button" class="rs-approve" disabled>Print this list</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
 
     <div id="printArea"></div>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
