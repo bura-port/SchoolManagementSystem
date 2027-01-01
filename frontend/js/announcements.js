@@ -3,54 +3,58 @@ const message = document.getElementById('message');
 const error = document.getElementById('error');
 const list = document.getElementById('list');
 const AUDIENCE = {
-  public: '🌍 Everyone (welcome page)',
-  applicants: '📝 New applicants',
-  all: '👥 Teachers and students',
-  teachers: '🍎 Teachers',
-  students: '🎓 Students'
+  public: 'Everyone',
+  applicants: 'New applicants',
+  all: 'Teachers and students',
+  teachers: 'Teachers',
+  students: 'Students'
 };
+
+function el(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function run(task) {
+  message.textContent = '';
+  error.textContent = '';
+  try { await task(); } catch (err) { error.textContent = err.message; }
+}
+
+function post(a) {
+  const meta = el('div', '', 'sy-meta');
+  meta.append(
+    el('span', AUDIENCE[a.audience] || a.audience, 'sy-tag'),
+    el('span', String(a.created_at).slice(0, 10), 'muted')
+  );
+
+  const del = el('button', 'Delete', 'sy-danger');
+  del.type = 'button';
+  del.addEventListener('click', () => {
+    if (!confirm('Delete "' + a.title + '"?')) return;
+    run(async () => {
+      await api('/api/management/announcements/' + a.id, { method: 'DELETE' });
+      await load();
+    });
+  });
+
+  const item = el('article', '', 'sy-post');
+  item.append(el('strong', a.title), meta, el('p', a.body), del);
+  return item;
+}
 
 async function load() {
   const rows = await api('/api/announcements');
-  list.replaceChildren();
-  if (!rows.length) {
-    list.textContent = 'Nothing posted yet.';
-    return;
-  }
-  rows.forEach(a => {
-    const item = document.createElement('div');
-    item.className = 'announce-item';
-
-    const title = document.createElement('strong');
-    title.textContent = a.title;
-    const meta = document.createElement('span');
-    meta.className = 'badge';
-    meta.textContent = AUDIENCE[a.audience] || a.audience;
-    const date = document.createElement('span');
-    date.className = 'muted';
-    date.textContent = ' ' + String(a.created_at).slice(0, 10) + ' ';
-
-    const del = document.createElement('button');
-    del.textContent = '🗑 Delete';
-    del.className = 'danger';
-    del.addEventListener('click', async () => {
-      if (!confirm('Delete this announcement?')) return;
-      await api('/api/management/announcements/' + a.id, { method: 'DELETE' });
-      load();
-    });
-
-    const body = document.createElement('p');
-    body.textContent = a.body;
-    item.append(title, document.createTextNode(' '), meta, date, del, body);
-    list.append(item);
-  });
+  document.getElementById('summary').textContent = rows.length + ' announcement(s) posted';
+  list.replaceChildren(...rows.map(post));
+  if (!rows.length) list.append(el('p', 'Nothing posted yet.', 'muted'));
 }
 
-form.addEventListener('submit', async (e) => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
-  message.textContent = '';
-  error.textContent = '';
-  try {
+  run(async () => {
     await api('/api/management/announcements', {
       method: 'POST',
       body: {
@@ -61,8 +65,8 @@ form.addEventListener('submit', async (e) => {
     });
     message.textContent = 'Announcement posted.';
     form.reset();
-    load();
-  } catch (err) { error.textContent = err.message; }
+    await load();
+  });
 });
 
-load();
+run(load);
