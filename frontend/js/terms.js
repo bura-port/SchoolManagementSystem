@@ -1,112 +1,108 @@
 const error = document.getElementById('error');
+const yearSelect = document.getElementById('yearId');
+const timeline = document.getElementById('termList');
 
-async function act(promise) {
-  error.textContent = '';
-  try {
-    await promise;
-    load();
-  } catch (err) { error.textContent = err.message; }
+function el(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
 
 function button(text, className, onClick) {
-  const b = document.createElement('button');
-  b.textContent = text;
-  if (className) b.className = className;
+  const b = el('button', text, className);
+  b.type = 'button';
   b.addEventListener('click', onClick);
   return b;
 }
 
+async function run(task) {
+  error.textContent = '';
+  try { await task(); } catch (err) { error.textContent = err.message; }
+}
+
+function act(path, options) {
+  run(async () => {
+    await api(path, options);
+    await load();
+  });
+}
+
+function remove(label, path) {
+  if (confirm('Delete ' + label + '?')) act(path, { method: 'DELETE' });
+}
+
+function semesterRow(s) {
+  const actions = el('div', '', 'tc-actions');
+  if (s.is_current) {
+    actions.append(el('span', 'Current semester', 'tc-now'));
+  } else {
+    actions.append(button('Set as current', 'tc-set', () =>
+      act('/api/management/terms/semesters/' + s.id + '/current', { method: 'PATCH' })));
+  }
+  actions.append(button('Delete', 'tc-remove', () =>
+    remove('"' + s.name + '"', '/api/management/terms/semesters/' + s.id)));
+
+  const row = el('div', '', 'tc-row');
+  row.append(el('strong', s.name), actions);
+  return row;
+}
+
+function yearCard(y, semesters) {
+  const head = el('div', '', 'tc-year-head');
+  head.append(el('h2', y.name));
+  if (y.is_current) head.append(el('span', 'Current year', 'tc-now'));
+  head.append(button('Delete year', 'tc-remove', () =>
+    remove('academic year "' + y.name + '"', '/api/management/terms/years/' + y.id)));
+
+  const card = el('section', '', 'tc-year' + (y.is_current ? ' current' : ''));
+  card.append(head);
+  if (!semesters.length) card.append(el('p', 'No semesters yet.', 'muted'));
+  card.append(...semesters.map(semesterRow));
+  return card;
+}
+
 async function load() {
   const data = await api('/api/management/terms');
+  const chosen = Number(yearSelect.value);
 
-  const select = document.getElementById('yearId');
-  select.replaceChildren();
-  data.years.forEach(y => {
-    const option = document.createElement('option');
+  yearSelect.replaceChildren(...data.years.map(y => {
+    const option = el('option', y.name);
     option.value = y.id;
-    option.textContent = y.name;
-    select.append(option);
-  });
+    return option;
+  }));
+  const keep = data.years.find(y => y.id === chosen) || data.years.find(y => y.is_current);
+  if (keep) yearSelect.value = keep.id;
 
-  const box = document.getElementById('termList');
-  box.replaceChildren();
-  if (!data.years.length) {
-    box.textContent = 'No academic years yet. Add one above.';
-    return;
-  }
+  document.getElementById('summary').textContent =
+    data.years.length + ' year(s), ' + data.semesters.length + ' semester(s)';
 
-  data.years.forEach(y => {
-    const card = document.createElement('section');
-    card.className = 'card';
-    card.style.marginTop = '1rem';
-
-    const head = document.createElement('div');
-    head.className = 'row-head';
-    const title = document.createElement('h2');
-    title.textContent = y.name;
-    head.append(title);
-    if (y.is_current) {
-      const badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.textContent = 'Current year';
-      head.append(badge);
-    }
-    head.append(button('Delete year', 'danger', () => {
-      if (!confirm('Delete academic year "' + y.name + '"?')) return;
-      act(api('/api/management/terms/years/' + y.id, { method: 'DELETE' }));
-    }));
-    card.append(head);
-
-    const list = document.createElement('ul');
-    list.className = 'items';
-    const semesters = data.semesters.filter(s => s.academic_year_id === y.id);
-    if (!semesters.length) {
-      const li = document.createElement('li');
-      li.textContent = 'No semesters yet.';
-      list.append(li);
-    }
-    semesters.forEach(s => {
-      const li = document.createElement('li');
-      const name = document.createElement('span');
-      name.textContent = s.name;
-      const actions = document.createElement('div');
-      actions.className = 'row-actions';
-      if (s.is_current) {
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = 'Current semester';
-        actions.append(badge);
-      } else {
-        actions.append(button('Set as current', '', () =>
-          act(api('/api/management/terms/semesters/' + s.id + '/current', { method: 'PATCH' }))));
-      }
-      actions.append(button('Delete', 'danger', () => {
-        if (!confirm('Delete "' + s.name + '"?')) return;
-        act(api('/api/management/terms/semesters/' + s.id, { method: 'DELETE' }));
-      }));
-      li.append(name, actions);
-      list.append(li);
-    });
-    card.append(list);
-    box.append(card);
-  });
+  timeline.replaceChildren(...data.years.map(y =>
+    yearCard(y, data.semesters.filter(s => s.academic_year_id === y.id))));
+  if (!data.years.length) timeline.append(el('p', 'No academic years yet. Add one above.', 'muted'));
 }
 
 document.getElementById('yearForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('yearName');
-  act(api('/api/management/terms/years', { method: 'POST', body: { name: input.value } }));
-  input.value = '';
+  run(async () => {
+    await api('/api/management/terms/years', { method: 'POST', body: { name: input.value } });
+    input.value = '';
+    await load();
+  });
 });
 
 document.getElementById('semesterForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('semesterName');
-  act(api('/api/management/terms/semesters', {
-    method: 'POST',
-    body: { yearId: Number(document.getElementById('yearId').value), name: input.value }
-  }));
-  input.value = '';
+  run(async () => {
+    await api('/api/management/terms/semesters', {
+      method: 'POST',
+      body: { yearId: Number(yearSelect.value), name: input.value }
+    });
+    input.value = '';
+    await load();
+  });
 });
 
-load();
+run(load);
