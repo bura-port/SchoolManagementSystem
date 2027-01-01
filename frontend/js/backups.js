@@ -20,8 +20,8 @@ async function load() {
     });
     const td = document.createElement('td');
     const link = document.createElement('a');
-    link.className = 'pill-link';
-    link.textContent = '⬇ Download';
+       link.className = 'sy-link';
+    link.textContent = 'Download';
     link.href = '/api/management/backups/' + encodeURIComponent(b.name);
     link.setAttribute('download', b.name);
     td.append(link);
