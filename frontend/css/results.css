@@ -60,4 +60,22 @@ body.res[data-portal] #rankBox h3 { color: #064e3b; font-family: Georgia, "Times
 .rs-place.p3 { background: #f9ebdd; border-top-color: #b45309; }
 body.res .rs-table tr.p1 td { background: #fef6d8; font-weight: 700; }
 body.res .rs-table tr.p2 td { background: #f1f3f4; }
-body.res .rs-table tr.p3 td { background: #f9ebdd; }
+body.res .rs-table tr.p3 td { background: #f9ebdd; }   
+
+
+/* ===== Class requests ===== */
+.rs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: 1rem; }
+.rs-card { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; background: #fff; border: 1px solid #e7dfc9; border-radius: 10px; padding: 1rem; }
+.rs-card.pending { border-top: 5px solid #d4a017; }
+.rs-card strong { font-size: 1.05rem; color: #064e3b; }
+.rs-move { font-weight: 700; }
+body.res[data-portal] .rs-actions button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== Print lists ===== */
+.rs-picker { display: flex; flex-wrap: wrap; gap: 1rem; }
+.rs-picker > div { flex: 1 1 14rem; }
+body.res .rs-picker select { width: 100%; }
+body.res #printArea .list-sheet { margin-top: 1rem; }
+@media print {
+  body.res #printArea .list-sheet { margin: 0; }
+}
