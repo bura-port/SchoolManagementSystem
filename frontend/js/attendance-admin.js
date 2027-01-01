@@ -6,71 +6,96 @@ const toInput = document.getElementById('to');
 let classes = [];
 let selected = null;
 
+const setText = (id, text) => { document.getElementById(id).textContent = text; };
+
 function ymd(d) {
-  const p = (n) => String(n).padStart(2, '0');
+  const p = n => String(n).padStart(2, '0');
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 
 function renderTabs() {
-  tabsBox.replaceChildren();
-  classes.forEach(c => {
+  tabsBox.replaceChildren(...classes.map(c => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'class-tab' + (c.id === selected ? ' on' : '');
     b.textContent = c.name;
     b.addEventListener('click', () => { selected = c.id; renderTabs(); load(); });
-    tabsBox.append(b);
-  });
+    return b;
+  }));
+}
+
+function cell(content) {
+  const td = document.createElement('td');
+  td.append(content);
+  return td;
+}
+
+function bar(percent) {
+  if (percent === null) return 'Not marked';
+  const box = document.createElement('div');
+  box.className = 'tc-meter' + (percent < 75 ? ' low' : '');
+  const track = document.createElement('span');
+  const fill = document.createElement('i');
+  fill.style.width = percent + '%';
+  track.append(fill);
+  const label = document.createElement('b');
+  label.textContent = percent + '%';
+  box.append(track, label);
+  return box;
 }
 
 async function load() {
   errBox.textContent = '';
   rowsBody.replaceChildren();
-  if (!selected) return;
+  ['average', 'lowCount', 'days'].forEach(id => setText(id, '-'));
+  if (!selected) {
+    setText('info', 'No classes yet.');
+    return;
+  }
   try {
     const data = await api('/api/management/attendance?classId=' + selected +
       '&from=' + fromInput.value + '&to=' + toInput.value);
-    document.getElementById('title').textContent = data.class.name + ' · attendance summary';
-    document.getElementById('info').textContent =
-      data.from + ' to ' + data.to + ' · ' + data.days + ' day(s) with attendance marked';
+    const marked = data.rows.filter(r => r.percent !== null);
+
+    setText('title', data.class.name + ' attendance summary');
+    setText('info', data.from + ' to ' + data.to);
+    setText('days', data.days);
+    if (marked.length) {
+      setText('average', Math.round(marked.reduce((sum, r) => sum + Number(r.percent), 0) / marked.length) + '%');
+      setText('lowCount', marked.filter(r => r.percent < 75).length);
+    }
 
     if (!data.rows.length) {
-      const tr = document.createElement('tr');
-      const td = document.createElement('td');
+      const td = cell('No students or attendance records for this class.');
       td.colSpan = 7;
-      td.textContent = 'No students or attendance records for this class.';
+      const tr = document.createElement('tr');
       tr.append(td);
       rowsBody.append(tr);
       return;
     }
-    data.rows.forEach(r => {
+
+    rowsBody.append(...data.rows.map(r => {
       const tr = document.createElement('tr');
-      [r.full_name, r.login_id, r.present, r.absent, r.late, r.excused].forEach(v => {
-        const td = document.createElement('td');
-        td.textContent = v;
-        tr.append(td);
-      });
-      const pct = document.createElement('td');
-      pct.textContent = r.percent === null ? '—' : r.percent + '%';
-      if (r.percent !== null) pct.className = r.percent < 75 ? 'low' : 'good';
-      tr.append(pct);
-      rowsBody.append(tr);
-    });
+      tr.append(...[r.full_name, r.login_id, r.present, r.absent, r.late, r.excused].map(cell), cell(bar(r.percent)));
+      return tr;
+    }));
   } catch (err) { errBox.textContent = err.message; }
 }
 
 async function start() {
-  classes = sortClasses(await api('/api/management/classes'));
+  try {
+    classes = sortClasses(await api('/api/management/classes'));
+  } catch (err) {
+    errBox.textContent = err.message;
+    return;
+  }
   selected = classes.length ? classes[0].id : null;
-
-  const to = new Date();
-  const from = new Date(Date.now() - 30 * 86400000);
-  toInput.value = ymd(to);
-  fromInput.value = ymd(from);
+  toInput.value = ymd(new Date());
+  fromInput.value = ymd(new Date(Date.now() - 30 * 86400000));
   fromInput.addEventListener('change', load);
   toInput.addEventListener('change', load);
-
   renderTabs();
   load();
 }
+
 start();
