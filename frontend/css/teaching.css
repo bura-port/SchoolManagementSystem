@@ -44,4 +44,19 @@ body.teach .tc-group > summary { display: flex; flex-wrap: wrap; align-items: ce
 .tc-row span { display: block; font-size: .9rem; }
 body.teach .tc-row .tc-remove { width: auto; margin: 0; padding: .25rem .75rem; background: #fff; color: #b91c1c; border: 1px solid #fecaca; border-radius: 8px; font-size: .85rem; }
 .tc-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; }
-body.teach .tc-chips .tc-chip { width: auto; margin: 0; padding: .25rem .75rem; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; border-radius: 999px; font-size: .85rem; }
+body.teach .tc-chips .tc-chip { width: auto; margin: 0; padding: .25rem .75rem; background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; border-radius: 999px; font-size: .85rem; }  
+/* ===== Academic terms page ===== */
+body.teach .tc-fields input { width: 100%; }
+.tc-timeline { margin: 1.25rem 0 0 .5rem; padding-left: 1.5rem; border-left: 3px solid #ddd3f3; }
+.tc-year { position: relative; margin-bottom: 1rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid #e3dcf2; border-radius: 14px; }
+.tc-year::before { content: ""; position: absolute; left: calc(-1.5rem - 10px); top: 1.35rem; width: 11px; height: 11px; background: #fff; border: 3px solid #a78bfa; border-radius: 50%; }
+.tc-year.current { border-color: #8b5cf6; box-shadow: 0 6px 20px rgba(109, 40, 217, .15); }
+.tc-year.current::before { background: #6d28d9; border-color: #6d28d9; }
+.tc-year-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+body.teach[data-portal] .tc-year-head h2 { margin: 0; color: #3b1a78; font-size: 1.15rem; }
+body.teach .tc-year-head .tc-remove { margin-left: auto; }
+.tc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.tc-now { background: #6d28d9; color: #fff; border-radius: 999px; padding: .15rem .75rem; font-size: .8rem; font-weight: 600; }
+body.teach .tc-set, body.teach .tc-year .tc-remove { width: auto; margin-top: 0; margin-bottom: 0; padding: .25rem .75rem; background: #fff; border-radius: 8px; font-size: .85rem; }
+body.teach .tc-set { color: #5b21b6; border: 1px solid #c4b5fd; }
+body.teach .tc-year .tc-remove { color: #b91c1c; border: 1px solid #fecaca; }
