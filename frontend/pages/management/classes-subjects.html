@@ -3,37 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Classes and Subjects</title>
+  <title>Classes and subjects</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/effects.css">
+  <link rel="stylesheet" href="/css/teaching.css">
 </head>
-<body>
+<body class="teach">
   <div class="topbar">
     <nav id="nav"></nav>
     <span><span id="who"></span> <button id="logoutBtn">Log out</button></span>
   </div>
+
   <main class="page">
-    <h1>Classes and subjects</h1>
-    <div class="cards">
-      <section class="card">
+    <header class="tc-head">
+      <h1>Classes and subjects</h1>
+      <p>Set up what your school teaches.</p>
+    </header>
+
+    <section class="tc-panel">
+      <div class="tc-title">
         <h2>Classes</h2>
-        <form id="classForm" class="inline-form">
-          <input id="className" placeholder="e.g. Grade 9A" required>
-          <button type="submit">Add</button>
-        </form>
-        <p id="classError" class="error"></p>
-        <ul id="classList" class="items"></ul>
-      </section>
-      <section class="card">
+        <span id="classCount" class="tc-count">0</span>
+      </div>
+      <form id="classForm" class="tc-form">
+        <input id="className" placeholder="e.g. Grade 9A" aria-label="New class name" required>
+        <button type="submit" class="tc-add">Add class</button>
+      </form>
+      <p id="classError" class="error" role="alert"></p>
+      <ul id="classList" class="tc-grid"></ul>
+    </section>
+
+    <section class="tc-panel">
+      <div class="tc-title">
         <h2>Subjects</h2>
-        <form id="subjectForm" class="inline-form">
-          <input id="subjectName" placeholder="e.g. Mathematics" required>
-          <button type="submit">Add</button>
-        </form>
-        <p id="subjectError" class="error"></p>
-        <ul id="subjectList" class="items"></ul>
-      </section>
-    </div>
+        <span id="subjectCount" class="tc-count">0</span>
+      </div>
+      <form id="subjectForm" class="tc-form">
+        <input id="subjectName" placeholder="e.g. Mathematics" aria-label="New subject name" required>
+        <button type="submit" class="tc-add">Add subject</button>
+      </form>
+      <p id="subjectError" class="error" role="alert"></p>
+      <ul id="subjectList" class="tc-grid"></ul>
+    </section>
   </main>
+
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/management.js"></script>
