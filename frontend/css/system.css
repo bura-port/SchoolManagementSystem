@@ -1,0 +1,31 @@
+body.sys[data-portal] { background: #eceef1; color: #1f2329; }
+body.sys[data-portal] .page { max-width: 1150px; }
+body.sys[data-portal] .topbar { background: #2b2f36; border-bottom: 4px solid #ea580c; }
+body.sys[data-portal] #who { color: #fff; font-weight: 600; }
+body.sys[data-portal] .topbar .account summary { color: #fff; border-color: #ea580c; }
+
+.sy-head { background: #2b2f36; border-radius: 8px; padding: 1.1rem 1.4rem; }
+body.sys[data-portal] .sy-head h1 { color: #fff; margin: 0 0 .2rem; }
+.sy-head p { margin: 0; color: #c3c9d2; }
+
+.sy-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+.sy-panel { background: #fff; border: 1px solid #d5d9df; border-radius: 8px; padding: 1.25rem; }
+body.sys[data-portal] .sy-panel h2 { margin: 0 0 .75rem; font-size: 1.1rem; color: #2b2f36; }
+
+body.sys .sy-panel input, body.sys .sy-panel textarea, body.sys .sy-panel select { width: 100%; margin: .25rem 0 .75rem; border: 1px solid #b9c0c9; border-radius: 6px; }
+body.sys .sy-panel textarea { min-height: 8rem; padding: .6rem; }
+body.sys[data-portal] .sy-primary { margin: 0; background: #c2410c; color: #fff; border-radius: 6px; font-weight: 600; }
+body.sys[data-portal] .sy-primary:hover { background: #9a3412; }
+.sy-note { font-size: .85rem; color: #6b4a12; background: #fff7e6; border-left: 4px solid #ea580c; padding: .7rem .8rem; }
+
+.sy-post { border: 1px solid #d5d9df; border-radius: 6px; padding: .9rem 1rem; margin-bottom: .75rem; }
+.sy-post strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+.sy-post p { white-space: pre-line; overflow-wrap: anywhere; margin: .6rem 0; }
+.sy-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .4rem; font-size: .85rem; }
+.sy-tag { background: #2b2f36; color: #fff; border-radius: 4px; padding: .1rem .6rem; font-weight: 600; }
+body.sys[data-portal] .sy-danger { width: auto; margin: 0; padding: .25rem .8rem; background: #fff; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; font-size: .85rem; }
+
+body.sys .page input:focus-visible,
+body.sys .page textarea:focus-visible,
+body.sys .page select:focus-visible,
+body.sys .page button:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
