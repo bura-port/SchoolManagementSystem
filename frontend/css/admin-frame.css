@@ -14,3 +14,11 @@
     background: rgba(255, 255, 255, .15);
   }
 }
+
+/* Narrower sidebar (computers only; was 230px) */
+@media screen and (min-width: 961px) {
+  html body[data-portal="management"][data-portal] { padding-left: 190px; }
+  html body[data-portal="management"][data-portal] .topbar nav { width: 190px; padding: .75rem .5rem; gap: 1px; }
+  html body[data-portal="management"][data-portal] .topbar nav a { padding: .35rem .65rem; font-size: .85rem; }
+  html body[data-portal="management"][data-portal] .topbar .nav-group { padding: .6rem .65rem .15rem; font-size: .68rem; }
+}
