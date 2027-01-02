@@ -45,11 +45,7 @@ if (!loginForm) {
 (function responsiveLayer() {
   if (!location.pathname.startsWith('/pages/')) return;
 
-  function apply() {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = '/css/responsive.css';
-    css.addEventListener('load', () => {
+  function addMenuButton() {
       // ☰ Menu button for tablets and phones (only pages that have a menu)
       const bar = document.querySelector('.topbar');
       const menu = bar && bar.querySelector('nav');
@@ -64,7 +60,15 @@ if (!loginForm) {
         toggle.setAttribute('aria-expanded', String(open));
       });
       bar.insertBefore(toggle, bar.firstChild);
-    });
+  }
+
+  function apply() {
+    // The server already adds this file to admin pages: do not load it twice
+    if (document.querySelector('link[href="/css/responsive.css"]')) return addMenuButton();
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/css/responsive.css';
+    css.addEventListener('load', addMenuButton);
     document.head.append(css);
   }
 
@@ -77,10 +81,12 @@ if (!loginForm) {
   const path = location.pathname;
   if (!path.startsWith('/pages/')) return;
 
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = '/css/features.css';
-  document.head.append(css);
+  if (!document.querySelector('link[href="/css/features.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/css/features.css';
+    document.head.append(css);
+  }
 
   // 🔑 Password link: everyone can change their own password
   const right = document.querySelector('.topbar > span');
