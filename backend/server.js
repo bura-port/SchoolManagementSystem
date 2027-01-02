@@ -187,33 +187,52 @@ app.use('/pages/shared', pageGuard());
 const MANAGEMENT_HEAD = ['theme', 'extras', 'features', 'responsive', 'admin-frame']
   .map(name => '<link rel="stylesheet" href="/css/' + name + '.css">')
   .join('') +
-  '<style>body.booting{visibility:hidden;animation:reveal 0s 8s forwards}' +
+  '<style>body.booting .topbar>span{visibility:hidden;animation:reveal 0s 8s forwards}' +
   '@keyframes reveal{to{visibility:visible}}</style>';
 
 // Colours drawn at once, before any stylesheet arrives, so no frame is white.
 const FIRST_PAINT = '<style>@media screen{html{min-height:100%;background:#eef2ff}}' +
   '@media screen and (min-width:961px){html{background:linear-gradient(90deg,#1e1b4b 190px,#eef2ff 190px)}}</style>';
 
+// The sidebar is sent already built, so the first frame is a complete page.
+// frontend/js/management.js has the same list: change both together.
+const MENU_GROUPS = [
+  ['', [['Dashboard', 'dashboard']]],
+  ['People', [['Teachers', 'teachers'], ['Students', 'students'], ['Student files', 'student-files'], ['Import', 'import'], ['New applicants', 'applicants']]],
+  ['Teaching', [['Classes and subjects', 'classes-subjects'], ['Assignments', 'assignments'], ['Academic terms', 'terms'], ['Timetable', 'timetable'], ['Attendance', 'attendance']]],
+  ['Results', [['Marks approval', 'marks-monitor'], ['Reports', 'reports'], ['Rank', 'rank'], ['Class requests', 'promotions'], ['Print lists', 'print-lists']]],
+  ['System', [['Announcements', 'announcements'], ['Backups', 'backups'], ['Security', 'security']]]
+];
+
+function menuHtml(current) {
+  return MENU_GROUPS.map(([title, links]) =>
+    (title ? '<span class="nav-group">' + title + '</span>' : '') +
+    links.map(([label, page]) =>
+      '<a href="/pages/management/' + page + '.html"' + (current === '/' + page + '.html' ? ' class="active"' : '') +
+      '><span class="icon" aria-hidden="true"></span>' + label + '</a>').join('')
+  ).join('');
+}
+
 app.use('/pages/management', (req, res, next) => {
   if (!req.path.endsWith('.html')) return next();
   const file = path.join(__dirname, '..', 'frontend', 'pages', 'management', path.basename(req.path));
   fs.readFile(file, 'utf8', (err, html) => {
     if (err) return next();
-        let page = html
+    let page = html
       .replace('<head>', '<head>' + FIRST_PAINT)
       .replace('</head>', MANAGEMENT_HEAD +
         '<link rel="expect" blocking="render" href="#page-ready">' +
         '</head>')
-      .replace('</body>', '<div id="page-ready"></div></body>');
-    // Hide until ready, only on pages whose script will show them again
+      .replace('</body>', '<div id="page-ready"></div></body>')
+      .replace('<nav id="nav"></nav>', '<nav id="nav">' + menuHtml(req.path) + '</nav>');
+    // Hide only the account buttons until the script has arranged them
     if (html.includes('/js/management.js')) {
-           page = page.replace(/<body(?: class="([^"]*)")?>/, (match, name) =>
+      page = page.replace(/<body(?: class="([^"]*)")?>/, (match, name) =>
         '<body class="' + (name ? name + ' ' : '') + 'booting" data-portal="management">');
     }
     res.type('html').send(page);
   });
 });
-
 // Serve frontend
 const frontendDir = path.join(__dirname, '..', 'frontend');
 console.log('Frontend folder:', frontendDir);
