@@ -150,6 +150,9 @@ load();
 const applyState = document.getElementById('applyState');
 const applyToggle = document.getElementById('applyToggle');
 let applyOpen = true;
+// Keep the box empty (same size) until the real state arrives, so nothing flickers
+const applyPanel = document.querySelector('.ap-switch');
+applyPanel.style.visibility = 'hidden';
 
 function showApplyState(open) {
   applyOpen = open;
@@ -157,6 +160,7 @@ function showApplyState(open) {
   applyState.className = 'tp-status' + (open ? '' : ' off');
   applyToggle.textContent = open ? 'Close registration' : 'Open registration';
   applyToggle.disabled = false;
+  applyPanel.style.visibility = '';
 }
 
 applyToggle.addEventListener('click', async () => {
@@ -174,4 +178,4 @@ applyToggle.addEventListener('click', async () => {
 
 api('/api/management/apply-status')
   .then(data => showApplyState(data.open))
-  .catch(err => { error.textContent = err.message; });
+  .catch(err => { error.textContent = err.message; applyPanel.style.visibility = ''; });
