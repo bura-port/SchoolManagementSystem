@@ -1,0 +1,16 @@
+/* One shared frame for every admin page, so the background and top bar stay
+   still while you move between pages. Each page keeps its own headings,
+   panels, tables and buttons. Loaded last by backend/server.js. */
+@media screen {
+  html body[data-portal="management"][data-portal] { background: var(--bg) fixed; }
+  html body[data-portal="management"][data-portal] .topbar {
+    background: var(--grad);
+    border-bottom: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+  }
+  html body[data-portal="management"][data-portal] .topbar .account summary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .15);
+  }
+}
