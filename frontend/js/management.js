@@ -32,6 +32,7 @@ const MENU = [
 
 const nav = document.getElementById('nav');
 if (nav) {
+  nav.replaceChildren(); // the server already drew the same menu: rebuild it here
   MENU.forEach(([icon, label, href]) => {
     const a = document.createElement('a');
     a.href = href;
