@@ -190,12 +190,17 @@ const MANAGEMENT_HEAD = ['theme', 'extras', 'features', 'responsive', 'admin-fra
   '<style>body.booting{visibility:hidden;animation:reveal 0s 8s forwards}' +
   '@keyframes reveal{to{visibility:visible}}</style>';
 
+// Colours drawn at once, before any stylesheet arrives, so no frame is white.
+const FIRST_PAINT = '<style>@media screen{html{min-height:100%;background:#eef2ff}}' +
+  '@media screen and (min-width:961px){html{background:linear-gradient(90deg,#1e1b4b 190px,#eef2ff 190px)}}</style>';
+
 app.use('/pages/management', (req, res, next) => {
   if (!req.path.endsWith('.html')) return next();
   const file = path.join(__dirname, '..', 'frontend', 'pages', 'management', path.basename(req.path));
   fs.readFile(file, 'utf8', (err, html) => {
     if (err) return next();
         let page = html
+      .replace('<head>', '<head>' + FIRST_PAINT)
       .replace('</head>', MANAGEMENT_HEAD +
         '<link rel="expect" blocking="render" href="#page-ready">' +
         '<style>@view-transition{navigation:auto}</style></head>')
