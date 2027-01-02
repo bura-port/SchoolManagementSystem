@@ -46,20 +46,20 @@ if (!loginForm) {
   if (!location.pathname.startsWith('/pages/')) return;
 
   function addMenuButton() {
-      // ☰ Menu button for tablets and phones (only pages that have a menu)
-      const bar = document.querySelector('.topbar');
-      const menu = bar && bar.querySelector('nav');
-      if (!bar || !menu || !menu.children.length) return;
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'nav-toggle';
-      toggle.textContent = ' Menu';
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.addEventListener('click', () => {
-        const open = bar.classList.toggle('nav-open');
-        toggle.setAttribute('aria-expanded', String(open));
-      });
-      bar.insertBefore(toggle, bar.firstChild);
+    // ☰ Menu button for tablets and phones (only pages that have a menu)
+    const bar = document.querySelector('.topbar');
+    const menu = bar && bar.querySelector('nav');
+    if (!bar || !menu || !menu.children.length) return;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.textContent = ' Menu';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const open = bar.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    bar.insertBefore(toggle, bar.firstChild);
   }
 
   function apply() {
