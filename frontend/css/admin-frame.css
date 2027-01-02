@@ -22,3 +22,6 @@
   html body[data-portal="management"][data-portal] .topbar nav a { padding: .35rem .65rem; font-size: .85rem; }
   html body[data-portal="management"][data-portal] .topbar .nav-group { padding: .6rem .65rem .15rem; font-size: .68rem; }
 }
+
+/* Keep room for the scrollbar, so the page does not shift when a long list loads */
+@media screen { html { scrollbar-gutter: stable; } }
