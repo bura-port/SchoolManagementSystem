@@ -195,7 +195,11 @@ app.use('/pages/management', (req, res, next) => {
   const file = path.join(__dirname, '..', 'frontend', 'pages', 'management', path.basename(req.path));
   fs.readFile(file, 'utf8', (err, html) => {
     if (err) return next();
-    let page = html.replace('</head>', MANAGEMENT_HEAD + '</head>');
+        let page = html
+      .replace('</head>', MANAGEMENT_HEAD +
+        '<link rel="expect" blocking="render" href="#page-ready">' +
+        '<style>@view-transition{navigation:auto}</style></head>')
+      .replace('</body>', '<div id="page-ready"></div></body>');
     // Hide until ready, only on pages whose script will show them again
     if (html.includes('/js/management.js')) {
            page = page.replace(/<body(?: class="([^"]*)")?>/, (match, name) =>
