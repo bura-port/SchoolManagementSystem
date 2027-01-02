@@ -203,7 +203,7 @@ app.use('/pages/management', (req, res, next) => {
       .replace('<head>', '<head>' + FIRST_PAINT)
       .replace('</head>', MANAGEMENT_HEAD +
         '<link rel="expect" blocking="render" href="#page-ready">' +
-        '<style>@view-transition{navigation:auto}</style></head>')
+        '</head>')
       .replace('</body>', '<div id="page-ready"></div></body>');
     // Hide until ready, only on pages whose script will show them again
     if (html.includes('/js/management.js')) {
