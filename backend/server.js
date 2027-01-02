@@ -184,7 +184,7 @@ app.use('/pages/student', pageGuard('student'));
 app.use('/pages/shared', pageGuard());
 // Put the styles into every management page BEFORE the browser draws it,
 // so the old layout never flashes while loading.
-const MANAGEMENT_HEAD = ['theme', 'extras', 'features', 'responsive']
+const MANAGEMENT_HEAD = ['theme', 'extras', 'features', 'responsive', 'admin-frame']
   .map(name => '<link rel="stylesheet" href="/css/' + name + '.css">')
   .join('') +
   '<style>body.booting{visibility:hidden;animation:reveal 0s 8s forwards}' +
