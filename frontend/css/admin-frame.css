@@ -1,6 +1,3 @@
-/* One shared frame for every admin page, so the background and top bar stay
-   still while you move between pages. Each page keeps its own headings,
-   panels, tables and buttons. Loaded last by backend/server.js. */
 @media screen {
   html body[data-portal="management"][data-portal] { background: var(--bg) fixed; }
   html body[data-portal="management"][data-portal] .topbar {
@@ -15,13 +12,12 @@
   }
 }
 
-/* Narrower sidebar (computers only; was 230px) */
 @media screen and (min-width: 961px) {
   html body[data-portal="management"][data-portal] { padding-left: 190px; }
+  html body[data-portal="management"][data-portal] .topbar { box-sizing: border-box; min-height: 89px; }
   html body[data-portal="management"][data-portal] .topbar nav { width: 190px; padding: .75rem .5rem; gap: 1px; }
   html body[data-portal="management"][data-portal] .topbar nav a { padding: .35rem .65rem; font-size: .85rem; }
   html body[data-portal="management"][data-portal] .topbar .nav-group { padding: .6rem .65rem .15rem; font-size: .68rem; }
 }
 
-/* Keep room for the scrollbar, so the page does not shift when a long list loads */
 @media screen { html { scrollbar-gutter: stable; } }
